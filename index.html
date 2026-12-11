@@ -9,42 +9,41 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="求职排雷雷达" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%2393c5fd' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <title>求职排雷雷达 Pro v3</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23a5b4fc' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>求职排雷雷达 Pro v4</title>
   <style>
     /* =====================================================================
-       1. 设计系统与基础重置 (零外部 CDN，安卓 4G/5G 直连秒开)
+       1. 设计系统与基础样式（零外部 CDN，安卓 4G/5G 免代理秒开）
        ===================================================================== */
     :root {
-      --bg-page: #f1f5f9;
+      --bg-page: #f4f6fb;
       --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
       --border: #e2e8f0;
       --text-main: #0f172a;
       --text-sub: #475569;
       --text-muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --indigo: #4f46e5;
-      --indigo-soft: #eef2ff;
 
-      --green: #16a34a;
-      --green-soft: #dcfce7;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
       --blue: #2563eb;
       --blue-soft: #dbeafe;
-      --orange: #d97706;
-      --orange-soft: #fef3c7;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
       --slate: #64748b;
       --slate-soft: #f1f5f9;
 
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.16);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 12px 30px rgba(15, 23, 42, 0.16);
       --nav-h: 64px;
     }
 
@@ -61,301 +60,266 @@
     }
 
     .app-shell {
-      max-width: 560px;
+      max-width: 480px;
       min-height: 100vh;
       margin: 0 auto;
       background: var(--bg-page);
       position: relative;
-      padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+      padding-bottom: calc(var(--nav-h) + 32px + env(safe-area-inset-bottom));
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 500px) {
       html, body { background: var(--bg-page); }
       .app-shell { max-width: 100%; box-shadow: none; }
     }
 
-    /* 顶部粘性状态栏 */
+    /* 顶部粘性导航栏 */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-logo {
       width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
       color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
     .brand-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: -2px; }
 
     .sync-pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 5px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer;
-      white-space: nowrap; flex-shrink: 0; transition: all 0.2s;
+      font-size: 11px; font-weight: 600; border: 1px solid transparent;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .sync-pill.local { background: var(--slate-soft); color: var(--slate); border-color: var(--border); }
-    .sync-pill.synced { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+    .sync-pill.local { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .sync-pill.synced { background: var(--emerald-soft); color: var(--emerald); border-color: #a7f3d0; }
     .sync-pill.syncing { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
-    .sync-pill.error { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    .sync-pill.error { background: var(--rose-soft); color: var(--rose); border-color: #fecdd3; }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-    /* 主内容与 Tab 切换 */
-    .main-content { padding: 14px 14px 24px; }
-    .tab-panel { display: none; animation: fadeUp 0.18s ease; }
+    /* 主内容区 */
+    .main-content { padding: 12px 12px 24px; }
+    .tab-panel { display: none; animation: fadeUp 0.16s ease; }
     .tab-panel.active { display: block; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     /* 通用卡片与排版 */
     .card {
       background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 15px;
+      border-radius: var(--radius-xl);
+      padding: 14px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
     }
-    .card-featured {
-      border-color: #bfdbfe;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    .card-accent {
+      border-color: #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
     }
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .section-title { font-size: 15px; font-weight: 700; margin: 0; color: var(--text-main); }
-    .section-desc { font-size: 12px; color: var(--text-sub); margin: 0 0 12px; }
+    .section-desc { font-size: 12px; color: var(--text-sub); margin: 0 0 10px; }
 
-    /* 按钮系统 (最小 42px 高度，适配拇指点击) */
+    /* 按钮系统 */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 44px; padding: 10px 14px; border-radius: var(--radius-md);
+      min-height: 42px; padding: 9px 14px; border-radius: var(--radius-lg);
       font-size: 14px; font-weight: 600; border: none; cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s, background-color 0.15s;
-      font-family: inherit; text-decoration: none;
+      transition: transform 0.1s, opacity 0.15s; font-family: inherit; text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; }
-    .btn-primary:hover { opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; }
     .btn-secondary { background: var(--slate-soft); color: var(--text-main); }
     .btn-outline { background: #fff; color: var(--text-main); border: 1px solid var(--border); }
-    .btn-success { background: var(--green); color: #fff; }
-    .btn-danger { background: var(--red-soft); color: var(--red); }
-    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-danger { background: var(--rose-soft); color: var(--rose); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; border-radius: var(--radius-sm); }
     .btn-block { width: 100%; }
     .btn-row { display: flex; gap: 8px; align-items: center; }
 
     /* 表单控件 */
-    .form-group { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 5px; }
+    .form-group { margin-bottom: 11px; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 4px; }
     .input, .textarea, .select {
-      width: 100%; min-height: 42px; padding: 10px 12px;
+      width: 100%; min-height: 40px; padding: 8px 11px;
       border-radius: var(--radius-md); border: 1px solid var(--border);
       background: var(--bg-subtle); color: var(--text-main);
       font-size: 14px; font-family: inherit; outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
     .input:focus, .textarea:focus, .select:focus { border-color: var(--primary); background: #fff; }
-    .textarea { min-height: 110px; resize: vertical; line-height: 1.55; }
+    .textarea { min-height: 104px; resize: vertical; line-height: 1.5; }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap .input { padding-right: 44px; }
+    .input-wrap .input { padding-right: 40px; }
     .eye-btn {
-      position: absolute; right: 4px; width: 36px; height: 36px;
+      position: absolute; right: 4px; width: 34px; height: 34px;
       border: none; background: transparent; color: var(--text-muted);
-      cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 8px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
 
-    /* 标签与徽章 */
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .scroll-chips {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
-    }
+    /* 芯片与徽章 */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .scroll-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .scroll-chips::-webkit-scrollbar { display: none; }
     .chip {
       display: inline-flex; align-items: center; gap: 4px;
-      min-height: 34px; padding: 5px 12px; border-radius: 999px;
+      min-height: 32px; padding: 4px 11px; border-radius: 999px;
       font-size: 12px; font-weight: 600; background: var(--slate-soft);
       color: var(--text-sub); border: 1px solid transparent;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
-    .chip-toggle.active { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }
+    .chip-criteria { background: #fff; border: 1px solid #c7d2fe; color: var(--primary); font-size: 11px; min-height: 28px; padding: 3px 9px; }
 
     .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 8px; border-radius: 6px;
-      font-size: 11px; font-weight: 600; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
     }
-    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
     .badge-blue { background: var(--blue-soft); color: var(--blue); }
-    .badge-orange { background: var(--orange-soft); color: var(--orange); }
-    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
     .badge-slate { background: var(--slate-soft); color: var(--slate); }
-    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-indigo { background: var(--primary-soft); color: var(--primary); }
 
     /* =====================================================================
-       2. Tab 1: 一键搜靠谱新岗 & 多平台直达
+       2. 找岗页：门槛速览条、官网一键搜与多平台直达
        ===================================================================== */
-    .search-progress {
-      margin-top: 12px; padding: 12px; border-radius: var(--radius-md);
-      background: var(--primary-soft); border: 1px solid #bfdbfe;
-      display: none;
+    .criteria-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: var(--radius-lg);
+      background: var(--primary-soft); border: 1px solid #c7d2fe; margin-bottom: 12px;
     }
-    .search-progress.show { display: block; }
-    .progress-bar-bg {
-      height: 7px; border-radius: 999px; background: #dbeafe; overflow: hidden; margin-top: 8px;
-    }
-    .progress-bar-fill {
-      height: 100%; border-radius: 999px; background: var(--primary); width: 10%; transition: width 0.3s ease;
-    }
-
-    .summary-banner {
-      padding: 11px 13px; border-radius: var(--radius-md);
-      background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
-      font-size: 12px; margin-bottom: 12px;
-    }
-    .filtered-box {
-      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #86efac;
-      font-size: 11px; color: var(--text-sub);
-    }
-
-    .guide-card {
-      padding: 13px; border-radius: var(--radius-md);
-      background: var(--indigo-soft); border: 1px solid #c7d2fe;
-      color: #3730a3; font-size: 12px; margin-top: 10px;
-    }
-
-    .platform-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
-    }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     .platform-btn {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 10px 12px; border-radius: var(--radius-md);
-      background: var(--bg-subtle); border: 1px solid var(--border);
-      text-align: left; cursor: pointer; transition: border-color 0.15s;
+      display: flex; flex-direction: column; gap: 2px; padding: 10px 11px;
+      border-radius: var(--radius-md); background: var(--bg-subtle);
+      border: 1px solid var(--border); text-align: left; cursor: pointer;
     }
     .platform-btn:active { border-color: var(--primary); }
     .platform-name { font-size: 13px; font-weight: 700; color: var(--text-main); }
     .platform-sub { font-size: 11px; color: var(--text-muted); }
 
+    .search-progress {
+      margin-top: 10px; padding: 11px; border-radius: var(--radius-md);
+      background: var(--primary-soft); border: 1px solid #c7d2fe; display: none;
+    }
+    .search-progress.show { display: block; }
+    .progress-track { height: 7px; border-radius: 999px; background: #e0e7ff; overflow: hidden; margin-top: 7px; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); width: 10%; transition: width 0.3s; }
+
     /* =====================================================================
-       3. 通用岗位卡片 (用于搜索结果与岗位库)
+       3. 岗位卡片与技能标签
        ===================================================================== */
     .job-card {
-      background: var(--bg-card); border-radius: var(--radius-lg);
-      padding: 14px; margin-bottom: 10px;
+      background: var(--bg-card); border-radius: var(--radius-xl);
+      padding: 13px; margin-bottom: 10px;
       box-shadow: var(--shadow-sm); border: 1px solid var(--border);
       border-left-width: 4px;
     }
-    .job-card.tier-green { border-left-color: var(--green); }
+    .job-card.tier-emerald { border-left-color: var(--emerald); }
     .job-card.tier-blue { border-left-color: var(--blue); }
-    .job-card.tier-orange { border-left-color: var(--orange); }
-    .job-card.tier-slate { border-left-color: var(--red); opacity: 0.88; }
-    .job-card.checked { border-color: var(--primary); background: #fafcff; }
+    .job-card.tier-amber { border-left-color: var(--amber); }
+    .job-card.tier-slate { border-left-color: var(--rose); opacity: 0.9; }
+    .job-card.checked { border-color: var(--primary); background: #fafbff; }
 
-    .job-top-badges {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px;
-    }
-    .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .job-title { font-size: 15px; font-weight: 700; margin: 0 0 2px; color: var(--text-main); }
     .job-company { font-size: 12px; color: var(--text-sub); }
-
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 8px; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
     .meta-tag {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; padding: 2px 7px; border-radius: 6px;
       background: var(--bg-subtle); color: var(--text-sub); border: 1px solid var(--border);
     }
-
+    .skill-pill {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: #eef2ff; color: #3730a3; font-weight: 600;
+    }
     .verdict-box {
       font-size: 12px; color: var(--text-sub); background: var(--bg-subtle);
-      padding: 8px 10px; border-radius: var(--radius-sm); margin-top: 8px;
+      padding: 7px 10px; border-radius: var(--radius-sm); margin-top: 7px;
     }
-
-    .flag-item {
-      padding: 8px 10px; border-radius: var(--radius-sm); margin-top: 6px; font-size: 12px;
-    }
-    .flag-item.red { background: var(--red-soft); color: #991b1b; border: 1px solid #fecaca; }
-    .flag-item.yellow { background: var(--orange-soft); color: #92400e; border: 1px solid #fde68a; }
-    .flag-item.clean { background: var(--green-soft); color: #166534; border: 1px solid #bbf7d0; }
+    .flag-item { padding: 7px 9px; border-radius: var(--radius-sm); margin-top: 6px; font-size: 12px; }
+    .flag-item.red { background: var(--rose-soft); color: #9f1239; border: 1px solid #fecdd3; }
+    .flag-item.yellow { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .flag-item.clean { background: var(--emerald-soft); color: #065f46; border: 1px solid #a7f3d0; }
 
     .job-foot {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
     }
-
     .check-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 8px; background: var(--slate-soft);
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 8px; background: var(--slate-soft);
       font-size: 12px; font-weight: 600; color: var(--text-sub); cursor: pointer;
     }
-    .check-pill input { width: 16px; height: 16px; accent-color: var(--primary); margin: 0; }
+    .check-pill input { width: 15px; height: 15px; accent-color: var(--primary); margin: 0; }
 
     /* =====================================================================
-       4. 快捕五维条与编辑网格
+       4. 技能拆解、3步备战卡片与五维进度条
        ===================================================================== */
-    .score-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    .sub-card {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 12px; margin-top: 10px;
     }
-    .score-ring {
-      width: 60px; height: 60px; border-radius: 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      flex-shrink: 0; font-weight: 800;
+    .sub-card-title { font-size: 13px; font-weight: 700; color: var(--text-main); margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+    .skill-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding: 7px 0; border-bottom: 1px dashed var(--border);
     }
-    .score-ring .num { font-size: 23px; line-height: 1.05; }
-    .score-ring .lbl { font-size: 10px; font-weight: 600; }
+    .skill-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .prep-step {
+      display: flex; gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--border);
+    }
+    .prep-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
 
-    .dim-grid { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 12px; }
+    .dim-grid { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
     .dim-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); }
-    .dim-track { height: 7px; border-radius: 999px; background: var(--slate-soft); overflow: hidden; margin-top: 3px; }
-    .dim-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.3s ease; }
+    .dim-track { height: 6px; border-radius: 999px; background: var(--slate-soft); overflow: hidden; margin-top: 2px; }
+    .dim-fill { height: 100%; border-radius: 999px; background: var(--primary); }
 
-    .edit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0; }
-    .edit-grid .full { grid-column: span 2; }
-
-    .bullet-list { margin: 5px 0 0; padding-left: 18px; color: var(--text-sub); font-size: 12px; }
+    .edit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+    .bullet-list { margin: 4px 0 0; padding-left: 17px; color: var(--text-sub); font-size: 12px; }
     .bullet-list li { margin-bottom: 3px; }
 
-    .spinner {
-      width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.35);
-      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
+    /* =====================================================================
+       5. Tab 4: 备战中心（高频技能雷达 & 2周路线图）
+       ===================================================================== */
+    .freq-item {
+      padding: 9px 10px; border-radius: var(--radius-md); background: var(--bg-subtle);
+      border: 1px solid var(--border); margin-bottom: 8px;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .freq-item.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .freq-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .freq-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; flex: 1; }
+    .freq-label input { width: 17px; height: 17px; accent-color: var(--emerald); margin: 0; flex-shrink: 0; }
+    .freq-bar-bg { height: 6px; border-radius: 999px; background: #e2e8f0; margin-top: 6px; overflow: hidden; }
+    .freq-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4f46e5, #818cf8); }
 
-    .error-banner {
-      background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b;
-      padding: 11px 12px; border-radius: var(--radius-md); font-size: 12px; margin-top: 10px;
+    .roadmap-week {
+      background: var(--bg-subtle); border: 1px solid #c7d2fe; border-radius: var(--radius-lg);
+      padding: 12px; margin-top: 10px;
     }
-
-    details.mini-details {
-      margin-top: 8px; background: var(--bg-subtle); padding: 8px 10px;
-      border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px;
-    }
-    details.mini-details summary { font-weight: 600; color: var(--text-sub); cursor: pointer; }
 
     /* =====================================================================
-       5. 悬浮对比条、底部导航、弹窗与 Toast
+       6. 底部 5 Tab 导航、悬浮对比条、弹窗与 Toast
        ===================================================================== */
     .compare-bar {
-      position: fixed; bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom));
+      position: fixed; bottom: calc(var(--nav-h) + 10px + env(safe-area-inset-bottom));
       left: 50%; transform: translateX(-50%);
-      width: calc(100% - 28px); max-width: 532px;
-      background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 14px;
+      width: calc(100% - 24px); max-width: 456px;
+      background: #0f172a; color: #fff; padding: 9px 13px; border-radius: 14px;
       display: none; align-items: center; justify-content: space-between;
       box-shadow: var(--shadow-float); z-index: 40;
     }
@@ -363,20 +327,20 @@
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 560px;
+      width: 100%; max-width: 480px;
       height: calc(var(--nav-h) + env(safe-area-inset-bottom));
       padding-bottom: env(safe-area-inset-bottom);
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 50;
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
     }
     .nav-btn {
       border: none; background: none; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 3px;
-      color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer;
+      color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 0;
     }
     .nav-btn.active { color: var(--primary); }
-    .nav-btn svg { width: 22px; height: 22px; stroke-width: 2; }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
 
     .modal-mask {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
@@ -384,62 +348,68 @@
     }
     .modal-mask.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 560px; max-height: 88vh; background: #fff;
+      width: 100%; max-width: 480px; max-height: 88vh; background: #fff;
       border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden;
     }
     .modal-head {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      padding: 13px 15px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
-    .modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .modal-title { font-size: 15px; font-weight: 700; margin: 0; }
     .modal-close {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--slate-soft); color: var(--text-sub); font-size: 20px; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--slate-soft); color: var(--text-sub); font-size: 19px; cursor: pointer;
     }
-    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-body { padding: 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
-    .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 360px; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 380px; }
     .compare-table th, .compare-table td {
-      padding: 9px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      padding: 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
       vertical-align: top; text-align: left;
     }
     .compare-table th:first-child, .compare-table td:first-child {
       position: sticky; left: 0; background: var(--bg-subtle);
-      font-weight: 700; color: var(--text-sub); width: 82px; min-width: 82px; z-index: 2;
+      font-weight: 700; color: var(--text-sub); width: 78px; min-width: 78px; z-index: 2;
     }
-    .cmp-good { background: #f0fdf4; color: #166534; }
+    .cmp-good { background: #f0fdf4; color: #065f46; }
     .cmp-warn { background: #fffbeb; color: #92400e; }
-    .cmp-bad { background: #fef2f2; color: #991b1b; }
+    .cmp-bad { background: #fff1f2; color: #9f1239; }
 
     .dialog-mask {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       z-index: 120; display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .dialog-mask.open { display: flex; }
-    .dialog-box {
-      width: 100%; max-width: 340px; background: #fff; border-radius: 16px;
-      padding: 18px; box-shadow: var(--shadow-float);
-    }
+    .dialog-box { width: 100%; max-width: 330px; background: #fff; border-radius: 16px; padding: 16px; box-shadow: var(--shadow-float); }
 
     .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 13px; font-weight: 500; z-index: 200; opacity: 0; pointer-events: none;
-      transition: all 0.25s ease; max-width: 90vw; text-align: center; box-shadow: var(--shadow-float);
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none;
+      transition: all 0.22s; max-width: 90vw; text-align: center; box-shadow: var(--shadow-float);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .empty-state { text-align: center; padding: 26px 16px; color: var(--text-muted); font-size: 13px; }
-    .security-note {
-      background: var(--primary-soft); border: 1px solid #bfdbfe; color: #1e40af;
-      padding: 10px 12px; border-radius: var(--radius-md); font-size: 12px; margin-bottom: 12px;
+    .spinner {
+      width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block;
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-banner {
+      background: var(--rose-soft); border: 1px solid #fecdd3; color: #9f1239;
+      padding: 10px 12px; border-radius: var(--radius-md); font-size: 12px; margin-top: 10px;
+    }
+    .guide-card {
+      padding: 12px; border-radius: var(--radius-md);
+      background: var(--primary-soft); border: 1px solid #c7d2fe; color: #3730a3; font-size: 12px; margin-top: 10px;
+    }
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--text-muted); font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部状态栏 -->
+    <!-- 顶部栏 -->
     <header class="app-header">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
@@ -449,8 +419,8 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">求职排雷雷达 Pro v3</div>
-          <span class="brand-sub" id="headerSub">靠谱官网一键搜 · DeepSeek 排雷</span>
+          <div class="brand-title">求职排雷雷达 v4</div>
+          <span class="brand-sub">门槛筛选 · 技能拆解 · 官网雷达</span>
         </div>
       </div>
       <button type="button" id="syncPill" class="sync-pill local" onclick="switchTab('config')">
@@ -460,24 +430,28 @@
     </header>
 
     <main class="main-content">
-      <!-- ==================== TAB 1: 找岗 (一键搜靠谱新岗 + 手动直达) ==================== -->
+      <!-- ==================== TAB 1: 找岗 ==================== -->
       <section id="tab-discover" class="tab-panel active">
-        <div class="card card-featured">
-          <div class="section-head">
-            <h2 class="section-title">🎯 一键搜靠谱新岗（白名单官网 + 强时效去旧）</h2>
-          </div>
-          <p class="section-desc">只从政府人社/央国企、企业官方招聘系统和正规地方大站检索，自动拦截往年陈年帖与广告页。</p>
+        <!-- 门槛速览芯片条 -->
+        <div class="criteria-bar">
+          <div class="chip-wrap" id="criteriaSummaryChips"></div>
+          <button type="button" class="btn btn-outline btn-sm" style="min-height:28px;padding:2px 8px;flex-shrink:0;" onclick="switchTab('config')">修改</button>
+        </div>
 
-          <!-- 快速切换岗位词 -->
+        <!-- 靠谱官网一键搜主卡片 -->
+        <div class="card card-accent">
+          <div class="section-head">
+            <h2 class="section-title">🎯 靠谱官网一键搜（强时效 + 门槛核验）</h2>
+          </div>
+          <p class="section-desc">自动带上你的学历与经验门槛，只搜政府人社、企业官方招聘系统和地方正规大站，自动过滤陈年帖。</p>
+
           <div class="scroll-chips" id="discoverRoleChips" style="margin-bottom:8px;"></div>
 
-          <!-- 搜索关键词输入框 -->
-          <div class="form-group" style="margin-bottom:10px;">
-            <input type="text" id="oneClickQuery" class="input" placeholder="输入城市 + 岗位词（如：广州 运营助理）" />
+          <div class="form-group" style="margin-bottom:9px;">
+            <input type="text" id="oneClickQuery" class="input" placeholder="如：广州 运营助理" />
           </div>
 
-          <!-- 时效选择 -->
-          <div class="form-group" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:9px;">
             <label class="form-label">时效范围（拒绝陈年信息）</label>
             <div class="chip-wrap" id="timeRangeChips">
               <button type="button" class="chip" data-range="day" onclick="setTimeRange('day')">近 24 小时</button>
@@ -486,75 +460,70 @@
             </div>
           </div>
 
-          <!-- 靠谱白名单分组开关 -->
           <div class="form-group" style="margin-bottom:12px;">
-            <label class="form-label">靠谱来源白名单（多选，可在「标尺与云端」追加企业官网）</label>
+            <label class="form-label">靠谱来源白名单（多选）</label>
             <div class="chip-wrap" id="domainGroupChips">
-              <button type="button" class="chip chip-toggle active" data-group="gov" onclick="toggleDomainGroup('gov')">🏛️ 政府人社/央国企</button>
-              <button type="button" class="chip chip-toggle active" data-group="ats" onclick="toggleDomainGroup('ats')">🏢 企业官方招聘系统</button>
-              <button type="button" class="chip chip-toggle active" data-group="local" onclick="toggleDomainGroup('local')">📍 地方与正规大站</button>
+              <button type="button" class="chip active" data-group="gov" onclick="toggleDomainGroup('gov')">🏛️ 政府人社/央国企</button>
+              <button type="button" class="chip active" data-group="ats" onclick="toggleDomainGroup('ats')">🏢 企业官方招聘系统</button>
+              <button type="button" class="chip active" data-group="local" onclick="toggleDomainGroup('local')">📍 地方正规大站</button>
             </div>
           </div>
 
-          <!-- 一键搜主按钮 -->
           <button type="button" class="btn btn-primary btn-block" id="btnOneClickSearch" onclick="runOneClickSearch()">
-            🔍 一键搜靠谱新岗（自动排雷去旧）
+            🔍 一键搜靠谱新岗（自动核验门槛与技能）
           </button>
 
-          <!-- 未配 Tavily 时的友好引导卡片 -->
           <div id="tavilyGuideBox" style="display:none;"></div>
 
-          <!-- 搜索进度条 -->
           <div id="searchProgressBox" class="search-progress">
             <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--primary);">
-              <span class="spinner" style="border-color:rgba(37,99,235,0.25);border-top-color:var(--primary);"></span>
+              <span class="spinner" style="border-color:rgba(79,70,229,0.25);border-top-color:var(--primary);"></span>
               <span id="searchProgressText">正在检索靠谱官网...</span>
             </div>
-            <div class="progress-bar-bg"><div id="searchProgressFill" class="progress-bar-fill"></div></div>
+            <div class="progress-track"><div id="searchProgressFill" class="progress-fill"></div></div>
           </div>
-
-          <!-- 搜索报错提示 -->
           <div id="searchErrorBox"></div>
         </div>
 
-        <!-- 搜索结果汇总与卡片列表 -->
-        <div id="searchResultsSection" style="display:none;">
-          <div id="searchSummaryBanner" class="summary-banner"></div>
-          <div id="searchResultList"></div>
+        <!-- 今日官网雷达待筛队列 -->
+        <div id="radarQueueSection" style="display:none;">
+          <div class="section-head" style="padding:0 2px;">
+            <h3 class="section-title">📡 今日官网雷达待筛队列</h3>
+            <span class="badge badge-indigo" id="radarQueueCount">0 条</span>
+          </div>
+          <div id="radarSummaryBox"></div>
+          <div id="radarQueueList"></div>
         </div>
 
-        <!-- 次要区块：多平台手动直达 -->
-        <details class="card" style="padding:13px 15px;">
-          <summary style="font-size:14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
-            <span>⚡ 多平台手动直达（刷到好岗复制回快捕）</span>
-            <span style="font-size:12px;color:var(--primary);">展开 ▾</span>
-          </summary>
-          <div class="platform-grid">
-            <button type="button" class="platform-btn" onclick="jumpPlatform('boss')"><span class="platform-name">Boss直聘</span><span class="platform-sub">直聊高效，复制JD排雷</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('zhilian')"><span class="platform-name">智联招聘</span><span class="platform-sub">传统企业与职能岗全</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('51job')"><span class="platform-name">前程无忧</span><span class="platform-sub">大中型正规企业多</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('iguopin')"><span class="platform-name">国聘网</span><span class="platform-sub">央企国企官方直招</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('jobcn')"><span class="platform-name">卓博人才网</span><span class="platform-sub">华南/广东地方正规站</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('gdhrss')"><span class="platform-name">广东公共求职招聘</span><span class="platform-sub">人社厅官方平台</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('xhs')"><span class="platform-name">小红书</span><span class="platform-sub">搜近期双休内推帖</span></button>
-            <button type="button" class="platform-btn" onclick="jumpPlatform('weixin')"><span class="platform-name">搜狗微信(公众号)</span><span class="platform-sub">搜企业官方招聘推文</span></button>
+        <!-- 多平台快捷直达 -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">⚡ 多平台带门槛一键直达</h2>
           </div>
-        </details>
+          <p class="section-desc">自动拼入「城市 + 岗位 + 学历/经验」关键词，刷到好岗复制回「快捕」做技能拆解。</p>
+          <div class="platform-grid">
+            <button type="button" class="platform-btn" onclick="jumpPlatform('boss')"><span class="platform-name">Boss直聘</span><span class="platform-sub">带本科/经验词直搜</span></button>
+            <button type="button" class="platform-btn" onclick="jumpPlatform('zhilian')"><span class="platform-name">智联招聘</span><span class="platform-sub">传统企业与职能岗全</span></button>
+            <button type="button" class="platform-btn" onclick="jumpPlatform('xhs')"><span class="platform-name">小红书</span><span class="platform-sub">近期双休内推与真岗</span></button>
+            <button type="button" class="platform-btn" onclick="jumpPlatform('weixin')"><span class="platform-name">公众号/全网直招</span><span class="platform-sub">企业官方招聘推文</span></button>
+            <button type="button" class="platform-btn" style="grid-column:span 2;" onclick="jumpPlatform('gov')"><span class="platform-name">🏛️ 广东公共求职 / 国家大学生就业服务平台</span><span class="platform-sub">人社厅与教育部官方平台，零中介零培训贷</span></button>
+          </div>
+        </div>
       </section>
 
-      <!-- ==================== TAB 2: 快捕 (手动 JD 排雷) ==================== -->
+      <!-- ==================== TAB 2: 快捕 ==================== -->
       <section id="tab-capture" class="tab-panel">
         <div class="card">
           <div class="section-head">
-            <h2 class="section-title">⚡ JD 文本快捕与排雷</h2>
-            <span class="badge badge-blue" id="captureEngineBadge">DeepSeek 就绪</span>
+            <h2 class="section-title">⚡ JD 快捕：排雷 + 门槛 + 技能拆解</h2>
+            <span class="badge badge-indigo" id="captureEngineBadge">本地引擎</span>
           </div>
-          <p class="section-desc">在 Boss/智联/公众号看到意向岗位，复制原文粘贴进来，3 秒拆解 10 项字段、识别红黄灯并打分。</p>
+          <p class="section-desc">粘贴任意招聘原文，3 秒识别学历/经验是否超纲、红黄灯雷区、核心必备技能及 3 步备战方案。</p>
 
           <div class="scroll-chips" style="margin-bottom:10px;">
-            <button type="button" class="chip" onclick="loadSample(0)">测试1：优质双休运营岗</button>
-            <button type="button" class="chip" onclick="loadSample(1)">测试2：管培生隐性销售坑</button>
-            <button type="button" class="chip" onclick="loadSample(2)">测试3：外包大小周画饼岗</button>
+            <button type="button" class="chip" onclick="loadSample(0)">样本1：双休+本科不限经验</button>
+            <button type="button" class="chip" onclick="loadSample(1)">样本2：管培生隐性销售坑</button>
+            <button type="button" class="chip" onclick="loadSample(2)">样本3：门槛超纲+外包大小周</button>
           </div>
 
           <div class="edit-grid" style="margin-top:0;">
@@ -575,18 +544,18 @@
           </div>
 
           <div class="form-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <label class="form-label" for="capRawJd" style="margin:0;">JD 岗位原文</label>
               <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px;padding:2px 8px;" onclick="pasteClipboard()">粘贴</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px;padding:2px 8px;" onclick="clearCapture()">清空</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="min-height:26px;padding:2px 8px;" onclick="pasteClipboard()">粘贴</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="min-height:26px;padding:2px 8px;" onclick="clearCapture()">清空</button>
               </div>
             </div>
             <textarea id="capRawJd" class="textarea" placeholder="在此粘贴完整招聘信息..."></textarea>
           </div>
 
           <button type="button" class="btn btn-primary btn-block" id="btnAnalyzeJD" onclick="runCaptureAnalysis()">
-            🤖 DeepSeek AI 深度排雷
+            🤖 AI 深度排雷 + 技能拆解
           </button>
           <div id="captureErrorBox"></div>
         </div>
@@ -594,92 +563,65 @@
         <div id="capturePreviewBox" style="display:none;"></div>
       </section>
 
-      <!-- ==================== TAB 3: 岗位库与横向对比 ==================== -->
+      <!-- ==================== TAB 3: 岗位库 ==================== -->
       <section id="tab-library" class="tab-panel">
-        <div class="card" style="padding:12px 14px;">
+        <div class="card" style="padding:12px;">
           <div class="scroll-chips" id="libFilterChips"></div>
-          <div class="btn-row" style="margin-top:10px;">
-            <input type="text" id="libSearchInput" class="input" style="min-height:38px;padding:6px 10px;" placeholder="搜岗位名、公司或来源..." oninput="renderLibrary()" />
-            <select id="libSortSelect" class="select" style="width:auto;min-height:38px;padding:6px 10px;font-size:12px;" onchange="renderLibrary()">
-              <option value="score">按匹配分</option>
-              <option value="time">按最新</option>
-            </select>
+          <div class="btn-row" style="margin-top:9px;">
+            <input type="text" id="libSearchInput" class="input" style="min-height:36px;padding:5px 10px;" placeholder="搜岗位、公司、技能..." oninput="renderLibrary()" />
+            <label class="check-pill" style="flex-shrink:0;min-height:36px;">
+              <input type="checkbox" id="libShowGrayToggle" onchange="renderLibrary()" />
+              <span>含高危</span>
+            </label>
           </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;" id="libStatsText">共 0 个岗位</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:7px;" id="libStatsText">共 0 个岗位</div>
         </div>
-
         <div id="libListContainer"></div>
       </section>
 
-      <!-- ==================== TAB 4: 标尺与云端配置 ==================== -->
+      <!-- ==================== TAB 4: 备战 (全新技能聚合与路线图) ==================== -->
+      <section id="tab-prep" class="tab-panel">
+        <!-- 备战完成度总览 -->
+        <div class="card card-accent">
+          <div class="section-head">
+            <h2 class="section-title">📊 高频必备技能排行榜</h2>
+            <span class="badge badge-emerald" id="prepCompletionBadge">已掌握 0%</span>
+          </div>
+          <p class="section-desc">自动汇总你岗位库中所有 ≥55 分优质岗位的技能要求，勾选你已掌握的技能追踪进度。</p>
+          <div class="progress-track" style="height:9px;margin-bottom:12px;">
+            <div id="prepProgressBar" class="progress-fill" style="background:var(--emerald);width:0%;"></div>
+          </div>
+          <div id="skillFreqList"></div>
+        </div>
+
+        <!-- AI 定制 2 周备战路线图 -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">🗺️ 2 周定制备战路线图</h2>
+          </div>
+          <p class="section-desc">结合你的学历/经验门槛与岗位库高频技能，生成第 1 周打基础 + 第 2 周简历作品与模拟面试的实操计划。</p>
+          <button type="button" class="btn btn-primary btn-block" id="btnGenRoadmap" onclick="generatePrepRoadmap()">
+            ✨ AI 生成 2 周定制备战路线图
+          </button>
+          <div id="roadmapContainer"></div>
+        </div>
+
+        <!-- 汇总版个人备战行动清单 -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">✅ 汇总版个人备战行动清单</h2>
+          </div>
+          <p class="section-desc">自动收集目标岗位的 3 步准备动作，完成一项勾选一项。</p>
+          <div id="prepTaskList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: 标尺与云端 ==================== -->
       <section id="tab-config" class="tab-panel">
-        <!-- 模块 1: 云端与接口配置 -->
+        <!-- 1. 学历与经验门槛 + 个人标尺 -->
         <div class="card">
-          <h2 class="section-title" style="margin-bottom:8px;">🔑 云端与接口配置</h2>
-          <div class="security-note">
-            🔒 所有 API Key 仅保存在你的本机浏览器（<code>localStorage</code>），绝不会上传到数据库或公开仓库。
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="cfgSupaUrl">Supabase Project URL</label>
-            <input type="url" id="cfgSupaUrl" class="input" placeholder="https://xxxxxxxx.supabase.co" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="cfgSupaKey">Supabase anon public Key</label>
-            <div class="input-wrap">
-              <input type="password" id="cfgSupaKey" class="input" placeholder="eyJhbGciOiJIUzI1NiIs..." />
-              <button type="button" class="eye-btn" onclick="togglePass('cfgSupaKey')" aria-label="显示隐藏">👁</button>
-            </div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnTestSupa" style="margin-bottom:14px;" onclick="testAndSyncSupabase()">
-            🔄 测试连接并拉取云端数据
-          </button>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-
-          <div class="form-group">
-            <label class="form-label" for="cfgAiKey">DeepSeek API Key（免代理直连）</label>
-            <div class="input-wrap">
-              <input type="password" id="cfgAiKey" class="input" placeholder="sk-..." />
-              <button type="button" class="eye-btn" onclick="togglePass('cfgAiKey')" aria-label="显示隐藏">👁</button>
-            </div>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm btn-block" id="btnTestAi" style="margin-bottom:14px;" onclick="testDeepSeek()">
-            ⚡ 测试 DeepSeek
-          </button>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-
-          <div class="form-group">
-            <label class="form-label" for="cfgTavilyKey">Tavily 搜索 API Key（用于一键搜靠谱官网）</label>
-            <div class="input-wrap">
-              <input type="password" id="cfgTavilyKey" class="input" placeholder="tvly-..." />
-              <button type="button" class="eye-btn" onclick="togglePass('cfgTavilyKey')" aria-label="显示隐藏">👁</button>
-            </div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">
-              在 <strong>app.tavily.com</strong> 用 GitHub 一键登录免费领取，每月送 1,000 次免绑卡。
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="saveConnOnly()">仅保存本机凭证</button>
-            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="btnTestTavily" onclick="testTavily()">🔍 测试搜索接口</button>
-          </div>
-        </div>
-
-        <!-- 模块 2: 靠谱网站白名单自定义 -->
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:4px;">🛡️ 靠谱网站白名单自定义</h2>
-          <p class="section-desc">追加你想重点监控的企业官方招聘域名或地方人才网（逗号或换行分隔），一键搜时会自动合并进白名单。</p>
-          <div class="form-group">
-            <textarea id="cfgCustomDomains" class="textarea" style="min-height:74px;" placeholder="例如：&#10;careers.tencent.com&#10;hr.byd.com&#10;job.alibaba.com"></textarea>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm btn-block" onclick="saveConnOnly()">保存自定义白名单</button>
-        </div>
-
-        <!-- 模块 3: 我的个人筛选标尺 -->
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:4px;">📏 我的个人筛选标尺</h2>
-          <p class="section-desc">同步到 Supabase 云端 <code>user_rules</code> 表，一键搜与快捕均严格按此标准打分排雷。</p>
+          <h2 class="section-title" style="margin-bottom:4px;">📏 个人筛选标尺与门槛</h2>
+          <p class="section-desc">决定「找岗」自动拼接的搜索词，以及「快捕/雷达」如何判定门槛超纲与打分。</p>
 
           <div class="edit-grid" style="margin-top:0;">
             <div>
@@ -690,27 +632,97 @@
               <label class="form-label" for="ruleMinSalary">底线月薪（元）</label>
               <input type="number" id="ruleMinSalary" class="input" step="500" placeholder="6000" />
             </div>
+            <div>
+              <label class="form-label" for="ruleEdu">我的学历条件</label>
+              <select id="ruleEdu" class="select">
+                <option value="本科">本科</option>
+                <option value="大专">大专</option>
+                <option value="硕士及以上">硕士及以上</option>
+                <option value="不限学历">不限学历</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="ruleExp">我的经验条件</label>
+              <select id="ruleExp" class="select">
+                <option value="经验不限 / 应届生">经验不限 / 应届生</option>
+                <option value="1年以内">1年以内</option>
+                <option value="1-3年">1-3年</option>
+                <option value="3年以上 / 不限">3年以上 / 不限</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ruleThresholdAction">门槛超纲处理方式</label>
+            <select id="ruleThresholdAction" class="select">
+              <option value="warn">标黄预警并扣15分（推荐，保留可冲机会）</option>
+              <option value="block">标红直接过滤（封顶35分，严格筛除）</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ruleRoles">目标岗位方向（逗号分隔）</label>
+            <input type="text" id="ruleRoles" class="input" placeholder="运营助理, 行政专员, 内容编辑, 数据整理" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="ruleRoles">目标岗位关键词（逗号分隔）</label>
-            <input type="text" id="ruleRoles" class="input" placeholder="运营助理, 行政专员, 内容编辑" />
+            <label class="form-label" for="ruleRed">红灯一票否决词</label>
+            <textarea id="ruleRed" class="textarea" style="min-height:60px;"></textarea>
           </div>
           <div class="form-group">
-            <label class="form-label" for="ruleRed">红灯一票否决词（命中封顶 35 分）</label>
-            <textarea id="ruleRed" class="textarea" style="min-height:68px;"></textarea>
+            <label class="form-label" for="ruleYellow">黄灯扣分预警词</label>
+            <textarea id="ruleYellow" class="textarea" style="min-height:60px;"></textarea>
           </div>
           <div class="form-group">
-            <label class="form-label" for="ruleYellow">黄灯扣分预警词（每项扣 8 分）</label>
-            <textarea id="ruleYellow" class="textarea" style="min-height:68px;"></textarea>
+            <label class="form-label" for="ruleBlacklist">拉黑行业</label>
+            <input type="text" id="ruleBlacklist" class="input" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="ruleBlacklist">拉黑行业（逗号分隔）</label>
-            <textarea id="ruleBlacklist" class="textarea" style="min-height:56px;"></textarea>
+            <label class="form-label" for="cfgCustomDomains">自定义靠谱企业官网域名（追加到一键搜白名单）</label>
+            <textarea id="cfgCustomDomains" class="textarea" style="min-height:56px;" placeholder="例如：careers.tencent.com, hr.byd.com"></textarea>
           </div>
 
           <button type="button" class="btn btn-primary btn-block" onclick="saveRulesAndSync()">
-            💾 保存标尺（同步云端并重算本地分）
+            💾 保存标尺与门槛（同步云端）
           </button>
+        </div>
+
+        <!-- 2. API Key 与 Supabase 云端同步 -->
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">🔑 API 密钥与云端同步</h2>
+          <p class="section-desc">所有密钥仅存本机浏览器，不上传公开仓库。写入 Supabase 自动兼容旧表结构，无需改表。</p>
+
+          <div class="form-group">
+            <label class="form-label" for="cfgSupaUrl">Supabase Project URL</label>
+            <input type="url" id="cfgSupaUrl" class="input" placeholder="https://xxxxxxxx.supabase.co" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgSupaKey">Supabase anon public Key</label>
+            <div class="input-wrap">
+              <input type="password" id="cfgSupaKey" class="input" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+              <button type="button" class="eye-btn" onclick="togglePass('cfgSupaKey')">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cfgAiKey">DeepSeek API Key（AI 排雷、技能拆解与路线图）</label>
+            <div class="input-wrap">
+              <input type="password" id="cfgAiKey" class="input" placeholder="sk-..." />
+              <button type="button" class="eye-btn" onclick="togglePass('cfgAiKey')">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cfgTavilyKey">Tavily API Key（靠谱官网一键搜，app.tavily.com 免费领）</label>
+            <div class="input-wrap">
+              <input type="password" id="cfgTavilyKey" class="input" placeholder="tvly-..." />
+              <button type="button" class="eye-btn" onclick="togglePass('cfgTavilyKey')">👁</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="saveConnOnly()">仅存本机</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1.4;" id="btnTestSupa" onclick="testAndSyncSupabase()">🔄 保存并测试云端连接</button>
+          </div>
         </div>
       </section>
     </main>
@@ -724,34 +736,40 @@
       </div>
     </div>
 
-    <!-- 底部 4 Tab 导航 -->
+    <!-- 底部 5 Tab 导航 -->
     <nav class="bottom-nav" aria-label="主导航">
       <button type="button" class="nav-btn active" data-tab="discover" onclick="switchTab('discover')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <span>找岗</span>
       </button>
       <button type="button" class="nav-btn" data-tab="capture" onclick="switchTab('capture')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
         <span>快捕</span>
       </button>
       <button type="button" class="nav-btn" data-tab="library" onclick="switchTab('library')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line></svg>
         <span>岗位库</span>
       </button>
+      <button type="button" class="nav-btn" data-tab="prep" onclick="switchTab('prep')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>备战</span>
+      </button>
       <button type="button" class="nav-btn" data-tab="config" onclick="switchTab('config')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>标尺与云端</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>标尺</span>
       </button>
     </nav>
+  </div>
+
+  <!-- 岗位详情与技能备战弹窗 -->
+  <div id="detailModal" class="modal-mask" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="detailModalTitle">岗位详情与备战方案</h3>
+        <button type="button" class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
   </div>
 
   <!-- 横向对比弹窗 -->
@@ -765,11 +783,11 @@
     </div>
   </div>
 
-  <!-- 自定义确认弹窗 -->
+  <!-- 自定义确认弹窗（绝不使用 confirm/alert） -->
   <div id="confirmDialog" class="dialog-mask">
     <div class="dialog-box">
-      <h3 style="margin:0 0 8px;font-size:16px;" id="confirmTitle">确认操作</h3>
-      <p style="margin:0 0 16px;font-size:13px;color:var(--text-sub);" id="confirmMsg"></p>
+      <h3 style="margin:0 0 6px;font-size:15px;" id="confirmTitle">确认操作</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--text-sub);" id="confirmMsg"></p>
       <div class="btn-row" style="justify-content:flex-end;">
         <button type="button" class="btn btn-secondary btn-sm" onclick="resolveConfirm(false)">取消</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="resolveConfirm(true)">确认</button>
@@ -782,63 +800,63 @@
 
   <script>
     /* =====================================================================
-       一、常量定义、白名单域名组与存储键名（无缝兼容 v2）
+       一、常量、白名单域名与本地存储键（无缝读取 v2/v3 旧密钥）
        ===================================================================== */
     const KEYS = {
       CONN: 'job_radar_conn_v2',
       RULES: 'job_radar_rules_v2',
-      JOBS: 'job_radar_jobs_v2'
+      JOBS: 'job_radar_jobs_v2',
+      LOCAL_PREFS: 'job_radar_prefs_v4'
     };
 
     const TRUSTED_GROUPS = {
       gov: {
-        icon: '🏛️',
-        label: '政府人社/央国企',
-        domains: ['ggfw.hrss.gd.gov.cn', 'rsj.gz.gov.cn', 'iguopin.com', 'ncss.cn', 'gzrc.com.cn', 'gdrc.com']
+        icon: '🏛️', label: '政府人社/央国企',
+        domains: ['ggfw.hrss.gd.gov.cn', 'iguopin.com', 'ncss.cn', 'mohrss.gov.cn', 'sasac.gov.cn']
       },
       ats: {
-        icon: '🏢',
-        label: '企业官方招聘系统',
-        domains: ['mokahr.com', 'jobs.feishu.cn', 'zhiye.com', 'hotjob.cn', 'nowcoder.com']
+        icon: '🏢', label: '企业官方招聘系统',
+        domains: ['mokahr.com', 'jobs.feishu.cn', 'zhiye.com', 'hotjob.cn', 'italent.cn']
       },
       local: {
-        icon: '📍',
-        label: '地方与正规大站',
-        domains: ['jobcn.com', '51job.com', 'liepin.com', 'zhaopin.com', 'zhipin.com']
+        icon: '📍', label: '地方正规大站',
+        domains: ['jobcn.com', '51job.com', 'zhaopin.com', 'liepin.com']
       }
     };
 
-    const DEFAULT_CONN = {
-      supabaseUrl: '',
-      supabaseKey: '',
-      aiApiKey: '',
-      tavilyApiKey: '',
-      customDomains: ''
-    };
-
+    const DEFAULT_CONN = { supabaseUrl: '', supabaseKey: '', aiApiKey: '', tavilyApiKey: '', customDomains: '' };
     const DEFAULT_RULES = {
       id: 'default',
       target_city: '广州',
-      target_roles: ['运营助理', '行政专员', '内容编辑'],
+      target_roles: ['运营助理', '行政专员', '内容编辑', '数据整理'],
       min_salary: 6000,
       red_keywords: ['无责底薪', '电销', '陌拜', '招生', '课程顾问', '培训贷', '单休', '成单', '邀约到店'],
       yellow_keywords: ['大小周', '弹性工作', '抗压', '驻场', '外包', '劳务派遣', '综合工时'],
       blacklist_industries: ['教培销售', '保险代理', '房产中介', '电话销售']
     };
+    const DEFAULT_PREFS = {
+      my_education: '本科',
+      my_experience: '经验不限 / 应届生',
+      threshold_action: 'warn', // 'warn' | 'block'
+      checked_skills: {},
+      checked_tasks: {},
+      ai_roadmap: null
+    };
 
+    /* 3 个内置示例 JD（用于「快捕」一键测试） */
     const SAMPLE_JDS = [
       {
         source: '企业官网',
-        text: `内容运营助理
-星禾数字科技有限公司（100-499人）
-薪资：6.5k-8k·13薪，入职即缴五险一金（公积金8%）
-工作地点：广州·天河区·体育西路地铁站步行5分钟
+        text: `运营助理（接受应届生/经验不限）
+星禾数字科技有限公司
+薪资：6.5k-8k·13薪，入职即缴五险一金
+工作地点：广州·天河区·体育西路地铁站
 工作时间：朝九晚六，周末双休，法定节假日正常休
 岗位职责：
 1. 负责公司公众号及小红书日常图文排版、选题整理与定时发布。
-2. 定期复盘阅读量与互动数据，输出周度内容优化清单。
-3. 协助活动策划团队整理物料文案，对接设计完成海报落地。
-任职要求：本科及以上学历，1年以上新媒体或内容编辑经验，熟练使用秀米、Excel。企业直招，无销售性质。`
+2. 协助使用 Excel 整理每周业务运营数据报表与复盘清单。
+3. 协助活动团队跟进物料落地，完成跨部门沟通协调。
+任职要求：本科及以上学历，经验不限，接受应届毕业生；熟练使用 Office（Excel/PPT）、秀米或飞书文档，学习能力强，企业直招无销售。`
       },
       {
         source: '智联招聘',
@@ -850,19 +868,122 @@
 岗位职责：
 1. 负责通过电话和微信主动外呼，邀约到店试听课程。
 2. 维护意向学员，完成每月业绩指标和成单转化。
-任职要求：大专及以上，抗压能力强，有教培销售或电销经验优先。`
+任职要求：大专及以上，经验不限，抗压能力强，有教培销售或电销经验优先。`
       },
       {
         source: 'Boss直聘',
-        text: `数据运营专员（项目制外包）
+        text: `高级数据运营专员（驻场外包）
 众联人才服务有限公司
-薪资：5k-10k
+薪资：7k-12k
 工作地点：广州·黄埔区科学城
-工作时间：大小周，弹性工作制，综合工时，能接受阶段性加班
+工作时间：大小周，弹性工作制，综合工时
 岗位职责：
-1. 驻场甲方现场办公，负责日常业务数据清洗、报表汇总与异常排查。
-2. 协助甲方运营团队跟进项目进度，整理周报与复盘文档。
-任职要求：大专及以上学历，熟练使用 Excel 与基础 SQL，与第三方劳务派遣签约。`
+1. 驻场甲方现场办公，负责日常 SQL 数据提取、异常监控与周报撰写。
+2. 独立对接业务方需求，推动指标体系落地。
+任职要求：本科及以上学历，3年以上互联网数据运营经验，熟练掌握 SQL、Python 及 Tableau，与第三方劳务派遣签约。`
+      }
+    ];
+
+    /* 首次打开且本地与云端皆为空时，预置 3 条真实感岗位，让岗位库/对比/备战立即可体验 */
+    const INITIAL_SAMPLE_JOBS = [
+      {
+        id: '11111111-1111-4111-8111-111111111101',
+        title: '内容运营助理（本科/经验不限）',
+        company: '星禾数字科技',
+        salary_detail: '6.5k-8k·13薪',
+        location: '广州·天河区',
+        schedule: '明确双休',
+        employment_type: '企业直招',
+        benefits: '入职即缴五险一金',
+        requirements: '本科及以上 · 经验不限/接受应届 · 熟练Office与图文排版',
+        core_duties: ['负责公众号与小红书日常图文排版及定时发布', '用 Excel 汇总每周阅读与互动数据并输出复盘', '对接设计完成活动海报与物料跟进'],
+        red_flags: [],
+        interview_questions: ['请问团队目前的新媒体发布频率和考核指标是什么？', '入职前两周是否有老员工带教？'],
+        dimensions: { purity: 25, schedule: 25, salary: 18, location: 15, clarity: 14 },
+        score: 94,
+        verdict: '符合本科与经验不限门槛，明确双休五险一金且无销售性质，强烈推荐优先投递。',
+        status: 'saved', source: '企业官网', source_url: 'https://www.mokahr.com', raw_jd: '',
+        created_at: new Date().toISOString(),
+        education_req: '本科及以上', experience_req: '经验不限 / 接受应届', threshold_match: '符合门槛',
+        required_skills: [
+          { name: 'Excel数据透视与报表', level: '熟练掌握', desc: '每周汇总阅读量、转化率与趋势对比表' },
+          { name: '文案撰写与图文排版', level: '核心必备', desc: '熟练使用秀米/公众号后台完成清晰排版' },
+          { name: '跨部门沟通与执行', level: '入门够用', desc: '对接设计推进海报与物料按时上线' }
+        ],
+        bonus_skills: ['Canva/创客贴基础作图', 'AI工具辅助选题与润色'],
+        prep_plan: [
+          { stage: '技能与工具速成', action: '花 2 天练熟 Excel 数据透视表、VLOOKUP 以及秀米/飞书文档排版', deliverable: '做出 1 份模拟《小红书/公众号周度数据复盘表》' },
+          { stage: '简历亮点与作品样本', action: '把校园社团、个人账号或练习作品整理成 2 页 PDF 作品集', deliverable: '3 篇排版精美的模拟推文 + 1 份选题规划表' },
+          { stage: '面试高频题与排雷', action: '准备“如何从0到1做一条爆款笔记”的拆解思路，并确认双休与试用期薪资', deliverable: '1 分钟自我介绍 + 3 个反问面试官问题' }
+        ],
+        resume_tips: '没有全职经验时，重点把校园活动、实习或自媒体账号的“阅读量/粉丝增长/执行交付”量化写出来。'
+      },
+      {
+        id: '11111111-1111-4111-8111-111111111102',
+        title: '综合行政与数据整理专员',
+        company: '广州数字产业发展集团',
+        salary_detail: '6.5k-7.5k·六险二金',
+        location: '广州·海珠区·琶洲',
+        schedule: '明确双休',
+        employment_type: '企业直招',
+        benefits: '全额五险一金+补充医疗',
+        requirements: '本科及以上 · 经验不限 · 熟练使用Excel/PPT/公文写作',
+        core_duties: ['负责部门日常台账、会议纪要与行政物资统筹', '定期使用 Excel 整理业务月度数据并制作汇报 PPT', '协助对接跨部门会务与人员考勤'],
+        red_flags: [],
+        interview_questions: ['请问该岗位是集团正式直签合同还是劳务派遣？', '平时加班频率和调休机制是怎样的？'],
+        dimensions: { purity: 25, schedule: 25, salary: 17, location: 14, clarity: 13 },
+        score: 91,
+        verdict: '国企背景直招，福利极佳且接受无经验本科生，稳定性高。',
+        status: 'saved', source: '官网搜·iguopin.com', source_url: 'https://www.iguopin.com', raw_jd: '',
+        created_at: new Date(Date.now() - 3600000).toISOString(),
+        education_req: '本科及以上', experience_req: '经验不限', threshold_match: '符合门槛',
+        required_skills: [
+          { name: 'Excel数据透视与报表', level: '核心必备', desc: '负责台账清洗、函数统计与月度汇总' },
+          { name: 'PPT汇报与公文写作', level: '熟练掌握', desc: '撰写规范会议纪要、通知与部门汇报材料' },
+          { name: '跨部门沟通与执行', level: '熟练掌握', desc: '协调会务安排与日常行政流程跟进' }
+        ],
+        bonus_skills: ['飞书/钉钉流程搭建', '基础档案管理规范'],
+        prep_plan: [
+          { stage: '技能与工具速成', action: '复习 Excel 常用函数（SUMIFS/IF/VLOOKUP）与规范公文格式模板', deliverable: '整理 1 套《行政台账与会议纪要标准模板》' },
+          { stage: '简历亮点与作品样本', action: '突出细致度、统筹能力和文字功底，避免空泛形容词', deliverable: '用 STAR 法则改写 2 段活动/文档统筹经历' },
+          { stage: '面试高频题与排雷', action: '演练“突发多任务冲突如何排优先级”回答，并核实合同签约主体', deliverable: '准备好 3 分钟结构化答辩要点' }
+        ],
+        resume_tips: '突出你做过的课程汇报 PPT、社团预算表或活动统筹案例，证明“靠谱、细心、文档规范”。'
+      },
+      {
+        id: '11111111-1111-4111-8111-111111111103',
+        title: '数据运营专员（驻场外包）',
+        company: '众联人才服务',
+        salary_detail: '7k-10k',
+        location: '广州·黄埔区',
+        schedule: '大小周',
+        employment_type: '疑似外包',
+        benefits: '基本社保（未提公积金）',
+        requirements: '本科及以上 · 3年以上经验 · 熟练SQL与报表工具',
+        core_duties: ['驻场甲方完成日常数据提取与异常监控', '输出业务周报并推动指标优化'],
+        red_flags: [
+          { level: 'yellow', tag: '门槛超纲', reason: '要求 3年以上经验，超出你当前的「经验不限 / 应届生」条件' },
+          { level: 'yellow', tag: '黄灯:大小周', reason: '大小周且弹性加班' },
+          { level: 'yellow', tag: '黄灯:外包', reason: '第三方劳务派遣驻场' }
+        ],
+        interview_questions: ['请问公积金缴纳比例和驻场项目周期是多久？'],
+        dimensions: { purity: 20, schedule: 9, salary: 13, location: 11, clarity: 12 },
+        score: 48,
+        verdict: '经验门槛超纲且存在大小周与外包风险，建议仅作备选参考。',
+        status: 'saved', source: 'Boss直聘', source_url: '', raw_jd: '',
+        created_at: new Date(Date.now() - 7200000).toISOString(),
+        education_req: '本科及以上', experience_req: '3年以上经验', threshold_match: '门槛超纲',
+        required_skills: [
+          { name: 'SQL数据查询', level: '核心必备', desc: '独立编写多表关联查询提取业务指标' },
+          { name: 'Excel数据透视与报表', level: '熟练掌握', desc: '搭建自动化监控看板与周报' }
+        ],
+        bonus_skills: ['Python基础脚本', 'Tableau/PowerBI'],
+        prep_plan: [
+          { stage: '技能与工具速成', action: '系统刷完 SQL 经典 50 题（JOIN / GROUP BY / 窗口函数）', deliverable: '整理 1 份 SQL 常用取数模板笔记' },
+          { stage: '简历亮点与作品样本', action: '用公开数据集做一个完整的业务分析小报告', deliverable: '1 份 5 页图文版数据分析案例 PDF' },
+          { stage: '面试高频题与排雷', action: '面试前务必确认是否接受外包与大小周，避免白跑一趟', deliverable: '提前列出薪资底线与作息确认清单' }
+        ],
+        resume_tips: '若想跨级投递此类岗位，必须附上 SQL/Excel 实战分析案例，弥补年限不足。'
       }
     ];
 
@@ -872,13 +993,13 @@
     const state = {
       conn: { ...DEFAULT_CONN },
       rules: { ...DEFAULT_RULES },
+      prefs: { ...DEFAULT_PREFS },
       jobs: [],
+      radarQueue: [],
+      radarStats: null,
       activeTab: 'discover',
       timeRange: 'week',
       activeGroups: { gov: true, ats: true, local: true },
-      searchResults: [],
-      filteredResults: [],
-      searchStats: null,
       libFilter: 'valid',
       compareIds: [],
       draftJob: null,
@@ -886,7 +1007,7 @@
     };
 
     /* =====================================================================
-       三、工具函数
+       三、通用工具函数
        ===================================================================== */
     function genUUID() {
       if (crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -895,42 +1016,25 @@
         return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
       });
     }
-
     function esc(s) {
       if (s === null || s === undefined) return '';
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
-
-    function splitCSV(str) {
-      return (str || '').split(/[,，、\n\r]+/).map(s => s.trim()).filter(Boolean);
-    }
-
-    function getTodayStr() {
-      return new Date().toISOString().slice(0, 10);
-    }
+    function splitCSV(str) { return (str || '').split(/[,，、\n\r]+/).map(s => s.trim()).filter(Boolean); }
+    function getTodayStr() { return new Date().toISOString().slice(0, 10); }
+    function extractDomain(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return '官网'; } }
 
     function getTier(score) {
-      if (score >= 80) return { key: 'green', label: '🟢 优先投递' };
+      if (score >= 80) return { key: 'emerald', label: '🟢 优先投递' };
       if (score >= 60) return { key: 'blue', label: '🔵 备选对比' };
-      if (score >= 40) return { key: 'orange', label: '🟠 谨慎观望' };
+      if (score >= 40) return { key: 'amber', label: '🟠 谨慎观望' };
       return { key: 'slate', label: '⚠️ 高危过滤' };
     }
 
-    function extractDomain(url) {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '');
-      } catch (e) {
-        return '官网';
-      }
-    }
-
-    function getDomainBadgeInfo(domain) {
-      for (const key of Object.keys(TRUSTED_GROUPS)) {
-        if (TRUSTED_GROUPS[key].domains.some(d => domain.endsWith(d))) {
-          return { icon: TRUSTED_GROUPS[key].icon, domain };
-        }
-      }
-      return { icon: '🌐', domain };
+    function getThresholdBadge(match) {
+      if (match === '符合门槛') return `<span class="badge badge-emerald">✓ 符合门槛</span>`;
+      if (match === '可冲一冲') return `<span class="badge badge-blue">↗ 可冲一冲</span>`;
+      return `<span class="badge badge-amber">⚠ 门槛超纲</span>`;
     }
 
     let toastTimer = null;
@@ -939,9 +1043,8 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
-
     function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
     function togglePass(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
@@ -965,7 +1068,7 @@
     }
 
     /* =====================================================================
-       四、原生 Supabase REST API（严格对齐现有表字段，绝不发送多余列）
+       四、Supabase 云端同步（零改表兼容：将 v4 新字段打包进 dimensions._extra）
        ===================================================================== */
     function isSupaReady() { return !!(state.conn.supabaseUrl && state.conn.supabaseKey); }
     function supaBase() { return state.conn.supabaseUrl.replace(/\/+$/, '') + '/rest/v1'; }
@@ -978,7 +1081,25 @@
       };
     }
 
-    function buildSupabaseJobPayload(job) {
+    /** 写入 Supabase 前：仅发送现有表列，并将 v4 新字段安全打包进 dimensions._extra */
+    function packJobForSupabase(job) {
+      const baseDims = job.dimensions || { purity: 0, schedule: 0, salary: 0, location: 0, clarity: 0 };
+      const packedDims = {
+        purity: Number(baseDims.purity) || 0,
+        schedule: Number(baseDims.schedule) || 0,
+        salary: Number(baseDims.salary) || 0,
+        location: Number(baseDims.location) || 0,
+        clarity: Number(baseDims.clarity) || 0,
+        _extra: {
+          education_req: job.education_req || '未注明',
+          experience_req: job.experience_req || '未注明',
+          threshold_match: job.threshold_match || '符合门槛',
+          required_skills: Array.isArray(job.required_skills) ? job.required_skills : [],
+          bonus_skills: Array.isArray(job.bonus_skills) ? job.bonus_skills : [],
+          prep_plan: Array.isArray(job.prep_plan) ? job.prep_plan : [],
+          resume_tips: job.resume_tips || ''
+        }
+      };
       return {
         id: job.id,
         title: String(job.title || '未命名岗位'),
@@ -990,13 +1111,9 @@
         benefits: String(job.benefits || '未提及'),
         requirements: String(job.requirements || ''),
         core_duties: Array.isArray(job.core_duties) ? job.core_duties : [],
-        red_flags: Array.isArray(job.red_flags) ? job.red_flags.map(f => ({
-          level: f.level === 'red' ? 'red' : 'yellow',
-          tag: String(f.tag || '风险提示'),
-          reason: String(f.reason || f.evidence || '')
-        })) : [],
+        red_flags: Array.isArray(job.red_flags) ? job.red_flags : [],
         interview_questions: Array.isArray(job.interview_questions) ? job.interview_questions : [],
-        dimensions: job.dimensions || { purity: 0, schedule: 0, salary: 0, location: 0, clarity: 0 },
+        dimensions: packedDims,
         score: parseInt(job.score, 10) || 0,
         verdict: String(job.verdict || ''),
         status: String(job.status || 'saved'),
@@ -1006,16 +1123,47 @@
       };
     }
 
-    async function supaFetchAll() {
-      const [jobsRes, rulesRes] = await Promise.all([
-        fetch(`${supaBase()}/jobs?select=*&order=created_at.desc`, { headers: supaHeaders() }),
-        fetch(`${supaBase()}/user_rules?id=eq.default&select=*`, { headers: supaHeaders() })
-      ]);
-      if (!jobsRes.ok) throw new Error(`读取 jobs 表失败 (HTTP ${jobsRes.status})，请检查 URL、Key 或 RLS 策略`);
-      if (!rulesRes.ok) throw new Error(`读取 user_rules 表失败 (HTTP ${rulesRes.status})`);
-      const jobs = await jobsRes.json();
-      const rulesRows = await rulesRes.json();
-      return { jobs, rules: rulesRows[0] || null };
+    /** 从 Supabase 读取后：自动解包 dimensions._extra 到岗位对象顶层 */
+    function unpackJobFromSupabase(row) {
+      const extra = (row.dimensions && row.dimensions._extra) ? row.dimensions._extra : {};
+      return {
+        ...row,
+        education_req: row.education_req || extra.education_req || '未注明',
+        experience_req: row.experience_req || extra.experience_req || '未注明',
+        threshold_match: row.threshold_match || extra.threshold_match || '符合门槛',
+        required_skills: Array.isArray(row.required_skills) ? row.required_skills : (Array.isArray(extra.required_skills) ? extra.required_skills : []),
+        bonus_skills: Array.isArray(row.bonus_skills) ? row.bonus_skills : (Array.isArray(extra.bonus_skills) ? extra.bonus_skills : []),
+        prep_plan: Array.isArray(row.prep_plan) ? row.prep_plan : (Array.isArray(extra.prep_plan) ? extra.prep_plan : []),
+        resume_tips: row.resume_tips || extra.resume_tips || ''
+      };
+    }
+
+    async function syncFromCloud(showMsg = false) {
+      if (!isSupaReady()) {
+        setSyncPill('local', '仅本地模式');
+        if (showMsg) showToast('请先填入 Supabase URL 和 anon Key');
+        return;
+      }
+      setSyncPill('syncing', '同步中...');
+      try {
+        const [jobsRes, rulesRes] = await Promise.all([
+          fetch(`${supaBase()}/jobs?select=*&order=created_at.desc`, { headers: supaHeaders() }),
+          fetch(`${supaBase()}/user_rules?id=eq.default&select=*`, { headers: supaHeaders() })
+        ]);
+        if (!jobsRes.ok) throw new Error(`读取 jobs 失败 (HTTP ${jobsRes.status})`);
+        if (!rulesRes.ok) throw new Error(`读取 user_rules 失败 (HTTP ${rulesRes.status})`);
+        const cloudJobs = (await jobsRes.json()).map(unpackJobFromSupabase);
+        const rulesRows = await rulesRes.json();
+        if (cloudJobs.length > 0) state.jobs = cloudJobs;
+        if (rulesRows[0]) state.rules = { ...DEFAULT_RULES, ...rulesRows[0] };
+        saveLocal();
+        setSyncPill('synced', '云端已同步');
+        refreshAllUI();
+        if (showMsg) showToast(`连接成功！云端共 ${cloudJobs.length} 条岗位`);
+      } catch (err) {
+        setSyncPill('error', '同步失败');
+        if (showMsg) showToast(err.message);
+      }
     }
 
     async function supaUpsertJob(job) {
@@ -1024,35 +1172,17 @@
       const res = await fetch(`${supaBase()}/jobs`, {
         method: 'POST',
         headers: supaHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-        body: JSON.stringify(buildSupabaseJobPayload(job))
+        body: JSON.stringify(packJobForSupabase(job))
       });
-      if (!res.ok) {
-        setSyncPill('error', '同步异常');
-        throw new Error(`写入云端失败 (HTTP ${res.status})`);
-      }
-      setSyncPill('synced', '云端已同步');
-    }
-
-    async function supaPatchStatus(id, status) {
-      if (!isSupaReady()) return;
-      setSyncPill('syncing', '同步中...');
-      const res = await fetch(`${supaBase()}/jobs?id=eq.${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        headers: supaHeaders({ 'Prefer': 'return=minimal' }),
-        body: JSON.stringify({ status })
-      });
-      if (!res.ok) { setSyncPill('error', '同步异常'); throw new Error('更新状态失败'); }
+      if (!res.ok) { setSyncPill('error', '同步异常'); throw new Error('写入云端失败'); }
       setSyncPill('synced', '云端已同步');
     }
 
     async function supaDeleteJob(id) {
       if (!isSupaReady()) return;
       setSyncPill('syncing', '同步中...');
-      const res = await fetch(`${supaBase()}/jobs?id=eq.${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: supaHeaders()
-      });
-      if (!res.ok) { setSyncPill('error', '同步异常'); throw new Error('删除失败'); }
+      const res = await fetch(`${supaBase()}/jobs?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers: supaHeaders() });
+      if (!res.ok) { setSyncPill('error', '同步异常'); return; }
       setSyncPill('synced', '云端已同步');
     }
 
@@ -1074,33 +1204,12 @@
         headers: supaHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
         body: JSON.stringify(payload)
       });
-      if (!res.ok) { setSyncPill('error', '同步异常'); throw new Error(`同步标尺失败 (HTTP ${res.status})`); }
+      if (!res.ok) { setSyncPill('error', '同步异常'); throw new Error('同步标尺失败'); }
       setSyncPill('synced', '云端已同步');
     }
 
-    async function syncFromCloud(showMsg = false) {
-      if (!isSupaReady()) {
-        setSyncPill('local', '仅本地模式');
-        if (showMsg) showToast('请先填入 Supabase URL 和 anon Key');
-        return;
-      }
-      setSyncPill('syncing', '同步中...');
-      try {
-        const { jobs, rules } = await supaFetchAll();
-        if (Array.isArray(jobs)) state.jobs = jobs;
-        if (rules) state.rules = { ...DEFAULT_RULES, ...rules };
-        saveLocal();
-        setSyncPill('synced', '云端已同步');
-        refreshAllUI();
-        if (showMsg) showToast(`连接成功，已同步 ${state.jobs.length} 条云端岗位`);
-      } catch (err) {
-        setSyncPill('error', '连接失败');
-        if (showMsg) showToast(err.message);
-      }
-    }
-
     /* =====================================================================
-       五、DeepSeek AI 排雷与时效核验引擎 + 本地规则回退
+       五、DeepSeek AI 引擎 + 智能本地门槛/技能推断回退引擎
        ===================================================================== */
     async function callDeepSeek(systemPrompt, userContent) {
       const res = await fetch('https://api.deepseek.com/chat/completions', {
@@ -1111,7 +1220,7 @@
         },
         body: JSON.stringify({
           model: 'deepseek-chat',
-          temperature: 0.15,
+          temperature: 0.2,
           response_format: { type: 'json_object' },
           messages: [
             { role: 'system', content: systemPrompt },
@@ -1119,46 +1228,43 @@
           ]
         })
       });
-
       if (!res.ok) {
-        if (res.status === 401) throw new Error('DeepSeek API Key 无效或已过期 (401)');
-        if (res.status === 402) throw new Error('DeepSeek 账户余额不足 (402)，请前往开放平台充值');
-        if (res.status === 429) throw new Error('DeepSeek 请求过于频繁 (429)，请稍后再试');
+        if (res.status === 401) throw new Error('DeepSeek API Key 无效 (401)');
+        if (res.status === 402) throw new Error('DeepSeek 余额不足 (402)');
         throw new Error(`DeepSeek 接口异常 (HTTP ${res.status})`);
       }
-
       const data = await res.json();
       const raw = data?.choices?.[0]?.message?.content || '';
-      const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
-      return JSON.parse(cleaned);
+      return JSON.parse(raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim());
     }
 
-    function buildScoringPromptRules() {
+    function buildPromptRules() {
       const r = state.rules;
-      return `【用户个人标尺】
-- 目标城市：${r.target_city}
-- 目标岗位方向：${(r.target_roles || []).join('、')}
-- 底线税前月薪：${r.min_salary} 元/月
+      const p = state.prefs;
+      const actionDesc = p.threshold_action === 'block'
+        ? '若学历或经验要求明显高于用户条件，必须标红灯并强制总分封顶 35 分'
+        : '若学历或经验要求明显高于用户条件，必须标黄灯预警并在总分中扣 15 分';
+      return `【用户个人标尺与门槛】
+- 目标城市：${r.target_city} | 底线月薪：${r.min_salary}元 | 目标方向：${(r.target_roles || []).join('、')}
+- 我的学历条件：${p.my_education}
+- 我的经验条件：${p.my_experience}
+- 门槛超纲处理：${actionDesc}
 - 红灯一票否决词：${(r.red_keywords || []).join('、')}
 - 黄灯扣分预警词：${(r.yellow_keywords || []).join('、')}
 - 拉黑行业：${(r.blacklist_industries || []).join('、')}
 
-【严格打分规则（总分 0-100）】
-基础 100 分 = purity(岗位纯粹度/非销售 0-25) + schedule(双休作息保障 0-25) + salary(薪资福利透明 0-20) + location(地点通勤友好 0-15) + clarity(门槛与职责清晰 0-15)。
-- 每命中 1 个黄灯预警（隐性加班、大小周、外包驻场、薪资跨度过大画饼、福利/作息缺失），扣 8 分。
-- 只要命中任意 1 个红灯（隐性销售/业绩成单、培训贷、单休/夜班、拉黑行业），最终 score 强制封顶为 35 分！`;
+【打分规则 0-100】
+基础 100 分 = purity(非销售纯粹度 0-25) + schedule(双休作息 0-25) + salary(薪资福利 0-20) + location(地点通勤 0-15) + clarity(门槛职责清晰 0-15)。
+每命中 1 个黄灯扣 8 分；只要命中隐性销售/业绩成单/培训贷/单休/拉黑行业等红灯，score 强制封顶 35 分。`;
     }
 
     function normalizeJob(p, fallback = {}) {
-      const validSchedules = ['明确双休', '大小周', '单休', '排班轮休', '未注明'];
-      const validTypes = ['企业直招', '疑似外包', '劳务派遣', '实习兼职'];
       const dims = p.dimensions || {};
       const flags = Array.isArray(p.red_flags) ? p.red_flags.map(f => ({
         level: f.level === 'red' ? 'red' : 'yellow',
         tag: String(f.tag || '风险提示'),
-        reason: String(f.reason || f.evidence || '')
+        reason: String(f.reason || '')
       })) : [];
-
       let score = Math.max(0, Math.min(100, parseInt(p.score, 10) || 0));
       if (flags.some(f => f.level === 'red')) score = Math.min(score, 35);
 
@@ -1168,13 +1274,13 @@
         company: p.company || '未知公司',
         salary_detail: p.salary_detail || '未注明',
         location: p.location || '未注明',
-        schedule: validSchedules.includes(p.schedule) ? p.schedule : '未注明',
-        employment_type: validTypes.includes(p.employment_type) ? p.employment_type : '企业直招',
+        schedule: p.schedule || '未注明',
+        employment_type: p.employment_type || '企业直招',
         benefits: p.benefits || '未提及',
         requirements: p.requirements || '未注明',
         core_duties: Array.isArray(p.core_duties) ? p.core_duties.slice(0, 3) : [],
         red_flags: flags,
-        interview_questions: Array.isArray(p.interview_questions) && p.interview_questions.length ? p.interview_questions.slice(0, 4) : ['请问团队目前是明确周末双休吗？入职当月是否缴纳五险一金？'],
+        interview_questions: Array.isArray(p.interview_questions) && p.interview_questions.length ? p.interview_questions.slice(0, 4) : ['请问团队是否明确双休？入职当月缴纳五险一金吗？'],
         dimensions: {
           purity: Math.min(25, Math.max(0, Number(dims.purity) || 0)),
           schedule: Math.min(25, Math.max(0, Number(dims.schedule) || 0)),
@@ -1183,52 +1289,40 @@
           clarity: Math.min(15, Math.max(0, Number(dims.clarity) || 0))
         },
         score,
-        verdict: p.verdict || '已完成解析，请结合详情综合判断。',
+        verdict: p.verdict || '已完成排雷与技能拆解。',
         status: fallback.status || 'saved',
         source: fallback.source || '手动快捕',
         source_url: fallback.source_url || '',
         raw_jd: fallback.raw_jd || '',
-        created_at: fallback.created_at || new Date().toISOString()
+        created_at: fallback.created_at || new Date().toISOString(),
+        education_req: p.education_req || '未注明',
+        experience_req: p.experience_req || '未注明',
+        threshold_match: ['符合门槛', '可冲一冲', '门槛超纲'].includes(p.threshold_match) ? p.threshold_match : '符合门槛',
+        required_skills: Array.isArray(p.required_skills) ? p.required_skills.slice(0, 5) : [],
+        bonus_skills: Array.isArray(p.bonus_skills) ? p.bonus_skills.slice(0, 3) : [],
+        prep_plan: Array.isArray(p.prep_plan) ? p.prep_plan.slice(0, 3) : [],
+        resume_tips: p.resume_tips || '突出与岗位核心动作相近的实习、项目或校园经历，并用数据量化结果。'
       };
     }
 
-    /** 本地规则引擎 + 年份陈旧检测（当未配置 DeepSeek Key 时无缝回退） */
+    /** 智能本地规则 + 门槛核验 + 技能推断引擎（离线/未填 Key 时无缝工作） */
     function analyzeLocalRule(rawText, meta = {}) {
       const text = (rawText || '').trim();
       const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       const r = state.rules;
-      const curYear = new Date().getFullYear();
-
-      // 陈年年份快速检查
-      let isFresh = true;
-      let rejectReason = '';
-      const oldYears = [];
-      for (let y = 2019; y < curYear; y++) {
-        if (text.includes(`${y}年`) || text.includes(`${y}-`) || text.includes(`${y}届`)) {
-          oldYears.push(y);
-        }
-      }
-      if (oldYears.length > 0 && !text.includes(String(curYear))) {
-        isFresh = false;
-        rejectReason = `疑似往年陈旧信息（含 ${oldYears[oldYears.length - 1]} 年字样）`;
-      }
+      const p = state.prefs;
 
       const title = meta.title || (lines[0] ? lines[0].slice(0, 28) : '未命名岗位');
       const compMatch = text.match(/([^\s，,。：:()（）]{2,20}(?:有限公司|科技|集团|传媒|网络|教育|人才服务|咨询|银行|研究院))/);
       const company = compMatch ? compMatch[1] : '未知公司';
 
-      let sMin = 0, sMax = 0, salaryDetail = '未注明';
+      let sMin = 0, salaryDetail = '未注明';
       const kMatch = text.match(/(\d+(?:\.\d+)?)\s*[kK千]\s*[-~至—]\s*(\d+(?:\.\d+)?)\s*[kK千]/);
-      if (kMatch) {
-        sMin = parseFloat(kMatch[1]) * 1000;
-        sMax = parseFloat(kMatch[2]) * 1000;
-        salaryDetail = `${kMatch[1]}k-${kMatch[2]}k`;
-      }
+      if (kMatch) { sMin = parseFloat(kMatch[1]) * 1000; salaryDetail = `${kMatch[1]}k-${kMatch[2]}k`; }
 
-      let location = '未注明';
+      let location = r.target_city && text.includes(r.target_city) ? r.target_city : '未注明';
       const locLine = lines.find(l => /(工作地点|地点|地址)[:：]/.test(l));
-      if (locLine) location = locLine.replace(/^.*?(工作地点|地点|地址)[:：]\s*/, '').slice(0, 26);
-      else if (r.target_city && text.includes(r.target_city)) location = r.target_city;
+      if (locLine) location = locLine.replace(/^.*?(工作地点|地点|地址)[:：]\s*/, '').slice(0, 24);
 
       let schedule = '未注明';
       if (/单休|月休[234]天/.test(text)) schedule = '单休';
@@ -1242,13 +1336,30 @@
       else if (/实习|兼职/.test(text)) empType = '实习兼职';
 
       const benefits = /五险一金/.test(text) ? '明确五险一金' : (/社保/.test(text) ? '有社保（未提公积金）' : '未提及');
-      const edu = text.match(/(博士|硕士|本科|大专)(?:及以上)?/);
-      const requirements = edu ? `${edu[0]} · 详见原文` : '未注明具体门槛';
 
-      const coreDuties = lines
-        .filter(l => /^([1-9][\.、)）]|[•\-·]|负责|协助)/.test(l))
-        .map(l => l.replace(/^([1-9][\.、)）]|[•\-·])\s*/, ''))
-        .slice(0, 3);
+      // 学历与经验门槛提取与匹配判定
+      let eduReq = '学历不限';
+      if (/硕士|研究生/.test(text)) eduReq = '硕士及以上';
+      else if (/本科/.test(text)) eduReq = '本科及以上';
+      else if (/大专/.test(text)) eduReq = '大专及以上';
+
+      let expReq = '经验不限';
+      const expYearMatch = text.match(/([1-9])\s*[-~至]?\s*([1-9])?\s*年以上?经验|([1-9])年以上/);
+      if (/经验不限|不限经验|应届/.test(text)) expReq = '经验不限 / 接受应届';
+      else if (expYearMatch) expReq = expYearMatch[0];
+
+      let thresholdMatch = '符合门槛';
+      let thresholdExceedReason = '';
+      if (p.my_education === '本科' && eduReq === '硕士及以上') {
+        thresholdMatch = '门槛超纲'; thresholdExceedReason = `要求${eduReq}，高于你的本科学历`;
+      } else if (p.my_education === '大专' && (eduReq === '本科及以上' || eduReq === '硕士及以上')) {
+        thresholdMatch = '门槛超纲'; thresholdExceedReason = `要求${eduReq}，高于你的大专学历`;
+      }
+      if (p.my_experience === '经验不限 / 应届生' && /[2-9]年/.test(expReq)) {
+        thresholdMatch = '门槛超纲'; thresholdExceedReason = `要求${expReq}，超出「经验不限/应届生」条件`;
+      } else if (p.my_experience === '经验不限 / 应届生' && /1年/.test(expReq)) {
+        thresholdMatch = '可冲一冲';
+      }
 
       const flags = [];
       const seen = new Set();
@@ -1257,7 +1368,7 @@
           if (kw && text.includes(kw) && !seen.has(level + kw)) {
             seen.add(level + kw);
             const idx = text.indexOf(kw);
-            const ev = text.slice(Math.max(0, idx - 10), Math.min(text.length, idx + kw.length + 14)).replace(/\s+/g, ' ');
+            const ev = text.slice(Math.max(0, idx - 8), Math.min(text.length, idx + kw.length + 12)).replace(/\s+/g, ' ');
             flags.push({ level, tag: `${prefix}:${kw}`, reason: `…${ev}…` });
           }
         });
@@ -1265,8 +1376,8 @@
       scan(r.red_keywords, 'red', '红灯');
       scan(r.blacklist_industries, 'red', '黑名单');
       scan(r.yellow_keywords, 'yellow', '黄灯');
-      if (sMin > 0 && sMax > 0 && ((sMax - sMin) > 4000 || sMax / sMin > 1.8)) {
-        flags.push({ level: 'yellow', tag: '薪资跨度过大', reason: salaryDetail });
+      if (thresholdMatch === '门槛超纲') {
+        flags.push({ level: p.threshold_action === 'block' ? 'red' : 'yellow', tag: '门槛超纲', reason: thresholdExceedReason });
       }
 
       const redCnt = flags.filter(f => f.level === 'red').length;
@@ -1274,439 +1385,287 @@
       const dims = {
         purity: redCnt > 0 ? 5 : 23,
         schedule: schedule === '明确双休' ? 25 : (schedule === '单休' ? 3 : (schedule === '大小周' ? 9 : 14)),
-        salary: sMin >= (r.min_salary || 6000) ? 18 : (sMin > 0 ? 11 : 7),
-        location: (r.target_city && location.includes(r.target_city)) ? 14 : 8,
-        clarity: coreDuties.length >= 2 ? 13 : 8
+        salary: sMin >= (r.min_salary || 6000) ? 18 : (sMin > 0 ? 12 : 8),
+        location: (r.target_city && location.includes(r.target_city)) ? 14 : 9,
+        clarity: 13
       };
-
-      let score = Math.max(0, Math.min(100, dims.purity + dims.schedule + dims.salary + dims.location + dims.clarity - yelCnt * 8));
+      let score = Math.max(0, Math.min(100, dims.purity + dims.schedule + dims.salary + dims.location + dims.clarity - yelCnt * 8 - (thresholdMatch === '门槛超纲' && p.threshold_action === 'warn' ? 7 : 0)));
       if (redCnt > 0) score = Math.min(score, 35);
 
-      const questions = [];
-      if (schedule !== '明确双休') questions.push('请问团队目前是否严格周末双休？平时加班频率如何？');
-      if (empType !== '企业直招') questions.push('请问劳动合同是与用工方直签还是第三方外包签约？');
-      if (benefits === '未提及') questions.push('请问入职当月是否缴纳五险一金？公积金比例是多少？');
-      if (!questions.length) questions.push('请问该岗位入职前 3 个月的核心考核指标是什么？');
+      // 智能技能与备战推断
+      const reqSkills = [];
+      if (/Excel|表格|数据|报表|Office/i.test(text)) reqSkills.push({ name: 'Excel数据透视与报表', level: '熟练掌握', desc: '日常数据汇总、函数处理与周报输出' });
+      if (/公众号|小红书|文案|排版|秀米|新媒体|内容/.test(text)) reqSkills.push({ name: '文案撰写与图文排版', level: '核心必备', desc: '独立完成图文排版、选题策划与发布' });
+      if (/SQL|Python|Tableau/i.test(text)) reqSkills.push({ name: 'SQL数据查询', level: '核心必备', desc: '编写基础查询语句提取业务指标' });
+      if (/PPT|公文|会议|行政|文档/.test(text)) reqSkills.push({ name: 'PPT汇报与公文写作', level: '熟练掌握', desc: '输出清晰规范的会议纪要与汇报文档' });
+      if (/沟通|协调|对接|跟进|团队/.test(text) || reqSkills.length < 2) reqSkills.push({ name: '跨部门沟通与执行', level: '入门够用', desc: '推进项目物料落地与日常事务协调' });
 
-      const verdict = redCnt > 0
-        ? `命中 ${redCnt} 项红灯高危项，建议直接避坑。`
-        : (score >= 80 ? '作息与薪资结构良好，无明显雷区，建议优先关注。' : '信息已初步提取，部分细节建议点开原官网核实。');
+      const prepPlan = [
+        { stage: '技能与工具速成', action: `针对「${reqSkills[0]?.name || '办公软件'}」花 2 天做高频实操练习`, deliverable: '输出 1 份可直接展示的模拟报表或文档样本' },
+        { stage: '简历亮点与作品样本', action: '把过往校园/实习中与该岗位相关的交付物量化写进简历', deliverable: '1 页针对性精简简历 + 2 份练习作品' },
+        { stage: '面试高频题与排雷', action: '准备 1 分钟自我介绍，面试时核实双休、五险一金与带教情况', deliverable: '3 个反问面试官的关键问题清单' }
+      ];
 
-      const job = normalizeJob({
-        title, company, salary_detail: salaryDetail, location, schedule,
-        employment_type: empType, benefits, requirements,
-        core_duties: coreDuties.length ? coreDuties : [text.slice(0, 50) + '…'],
-        red_flags: flags, interview_questions: questions, dimensions: dims,
-        score, verdict
+      const coreDuties = lines.filter(l => /^([1-9][\.、)）]|[•\-·]|负责|协助)/.test(l)).map(l => l.replace(/^([1-9][\.、)）]|[•\-·])\s*/, '')).slice(0, 3);
+
+      return normalizeJob({
+        title, company, salary_detail: salaryDetail, location, schedule, employment_type: empType,
+        benefits, requirements: `${eduReq} · ${expReq}`, core_duties: coreDuties.length ? coreDuties : [text.slice(0, 48) + '…'],
+        red_flags: flags, interview_questions: ['请问团队是否明确双休？', '入职当月是否缴纳五险一金？', '该岗位前 3 个月的核心考核指标是什么？'],
+        dimensions: dims, score,
+        verdict: redCnt > 0 ? '命中红灯高危项，建议避坑。' : (thresholdMatch === '门槛超纲' ? `存在门槛超纲（${thresholdExceedReason}），请综合评估。` : '符合你的学历/经验门槛，建议结合技能拆解重点准备。'),
+        education_req: eduReq, experience_req: expReq, threshold_match: thresholdMatch,
+        required_skills: reqSkills.slice(0, 4), bonus_skills: ['AI提效工具应用', '基础复盘总结能力'],
+        prep_plan: prepPlan, resume_tips: '若缺乏直接全职经验，可将课程项目、社团统筹或个人练习作品按“背景-动作-数据结果”呈现。'
       }, { ...meta, raw_jd: text });
-
-      return { is_valid_job: true, is_fresh: isFresh, reject_reason: rejectReason, detected_date: meta.published_date || '近期更新', job };
     }
 
     /* =====================================================================
-       六、Tab 1 核心：一键搜靠谱新岗 (Tavily 白名单 + DeepSeek 时效排雷)
+       六、Tab 1: 找岗（门槛芯片 + 靠谱官网一键搜 + 多平台直达）
        ===================================================================== */
-    function setTimeRange(range) {
-      state.timeRange = range;
-      document.querySelectorAll('#timeRangeChips .chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.range === range);
-      });
+    function renderCriteriaSummary() {
+      const chips = [
+        `📍 ${state.rules.target_city || '广州'}`,
+        `🎓 ${state.prefs.my_education}可投`,
+        `💼 ${state.prefs.my_experience.split(' ')[0]}`,
+        `🛡️ 非销售/双休`
+      ];
+      document.getElementById('criteriaSummaryChips').innerHTML = chips.map(c => `<span class="chip chip-criteria" onclick="switchTab('config')">${esc(c)}</span>`).join('');
     }
 
-    function toggleDomainGroup(group) {
-      state.activeGroups[group] = !state.activeGroups[group];
-      document.querySelectorAll('#domainGroupChips .chip').forEach(btn => {
-        btn.classList.toggle('active', !!state.activeGroups[btn.dataset.group]);
-      });
+    function setTimeRange(r) {
+      state.timeRange = r;
+      document.querySelectorAll('#timeRangeChips .chip').forEach(b => b.classList.toggle('active', b.dataset.range === r));
     }
-
-    function getSelectedWhitelistDomains() {
-      const domains = [];
-      Object.keys(TRUSTED_GROUPS).forEach(k => {
-        if (state.activeGroups[k]) domains.push(...TRUSTED_GROUPS[k].domains);
-      });
+    function toggleDomainGroup(g) {
+      state.activeGroups[g] = !state.activeGroups[g];
+      document.querySelectorAll('#domainGroupChips .chip').forEach(b => b.classList.toggle('active', !!state.activeGroups[b.dataset.group]));
+    }
+    function getWhitelistDomains() {
+      const list = [];
+      Object.keys(TRUSTED_GROUPS).forEach(k => { if (state.activeGroups[k]) list.push(...TRUSTED_GROUPS[k].domains); });
       const custom = splitCSV(state.conn.customDomains).map(d => d.replace(/^https?:\/\//, '').replace(/\/.*$/, '').trim()).filter(Boolean);
-      return [...new Set([...domains, ...custom])];
+      return [...new Set([...list, ...custom])];
     }
 
-    function isDateClearlyExpired(pubDateStr, range) {
-      if (!pubDateStr) return false;
-      const d = new Date(pubDateStr);
-      if (isNaN(d.getTime())) return false;
-      const diffDays = (Date.now() - d.getTime()) / (1000 * 3600 * 24);
-      const maxDays = range === 'day' ? 16 : (range === 'week' ? 22 : 45);
-      return diffDays > maxDays;
-    }
+    function jumpPlatform(p) {
+      const city = state.rules.target_city || '广州';
+      const baseKw = document.getElementById('oneClickQuery').value.trim() || `${city} ${state.rules.target_roles[0] || '运营助理'}`;
+      const eduKw = state.prefs.my_education !== '不限学历' ? state.prefs.my_education : '';
+      const expKw = state.prefs.my_experience.includes('不限') ? '经验不限' : '';
+      const fullKw = [baseKw, eduKw, expKw].filter(Boolean).join(' ');
 
-    function updateSearchProgress(show, text = '', pct = 10) {
-      const box = document.getElementById('searchProgressBox');
-      box.classList.toggle('show', show);
-      if (show) {
-        document.getElementById('searchProgressText').textContent = text;
-        document.getElementById('searchProgressFill').style.width = `${pct}%`;
-      }
+      const urls = {
+        boss: `https://www.zhipin.com/web/geek/job?query=${encodeURIComponent(fullKw)}`,
+        zhilian: `https://sou.zhaopin.com/?kw=${encodeURIComponent(fullKw)}`,
+        xhs: `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(fullKw + ' 招聘 双休')}`,
+        weixin: `https://weixin.sogou.com/weixin?type=2&query=${encodeURIComponent(fullKw + ' 招聘 -销售')}`,
+        gov: `https://ggfw.hrss.gd.gov.cn/recruitment/internet/main/#/home`
+      };
+      window.open(urls[p], '_blank', 'noopener,noreferrer');
     }
 
     async function runOneClickSearch() {
       const errBox = document.getElementById('searchErrorBox');
       const guideBox = document.getElementById('tavilyGuideBox');
-      errBox.innerHTML = '';
-      guideBox.style.display = 'none';
+      errBox.innerHTML = ''; guideBox.style.display = 'none';
 
       if (!state.conn.tavilyApiKey) {
         guideBox.style.display = 'block';
         guideBox.innerHTML = `
           <div class="guide-card">
-            <strong>尚未配置 Tavily 搜索 API Key</strong><br/>
-            去 <strong>app.tavily.com</strong> 用 GitHub 一键登录即可免费领取 <code>tvly-</code> 密钥（每月送 1000 次，免绑卡），填入「标尺与云端」后即可实时搜全网靠谱官网。
-            <div class="btn-row" style="margin-top:10px;">
-              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="switchTab('config')">去填入 Tavily Key</button>
-              <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="runDemoOneClickSearch()">体验模拟搜索效果</button>
+            <strong>尚未填写 Tavily 搜索密钥</strong><br/>
+            去 <strong>app.tavily.com</strong> 用 GitHub 一键登录免费领 <code>tvly-</code> 密钥（每月送 1000 次免绑卡），填进「标尺」即可实搜官网。
+            <div class="btn-row" style="margin-top:9px;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="switchTab('config')">去填写密钥</button>
+              <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="runDemoRadarSearch()">模拟体验一次官网搜岗</button>
             </div>
           </div>`;
         return;
       }
 
-      const domains = getSelectedWhitelistDomains();
-      if (!domains.length) {
-        showToast('请至少勾选 1 个靠谱来源白名单分组');
-        return;
-      }
+      const domains = getWhitelistDomains();
+      if (!domains.length) { showToast('请至少勾选 1 个靠谱来源白名单'); return; }
 
-      const queryInput = document.getElementById('oneClickQuery').value.trim() || `${state.rules.target_city} ${state.rules.target_roles[0] || '运营助理'}`;
+      const baseQuery = document.getElementById('oneClickQuery').value.trim() || `${state.rules.target_city} ${state.rules.target_roles[0] || '运营助理'}`;
+      const eduStr = state.prefs.my_education !== '不限学历' ? state.prefs.my_education : '';
+      const expStr = state.prefs.my_experience.includes('不限') ? '经验不限 OR 应届' : '';
+      const finalQuery = `${baseQuery} ${eduStr} ${expStr} 招聘`.replace(/\s+/g, ' ').trim();
+
       const btn = document.getElementById('btnOneClickSearch');
       btn.disabled = true;
-      updateSearchProgress(true, `正在从 ${domains.length} 个靠谱白名单网站检索最新岗位...`, 18);
+      const progBox = document.getElementById('searchProgressBox');
+      progBox.classList.add('show');
+      document.getElementById('searchProgressText').textContent = `正在从 ${domains.length} 个靠谱官网检索「${finalQuery}」...`;
+      document.getElementById('searchProgressFill').style.width = '20%';
 
       try {
-        // Step 1: 调用 Tavily Search API
-        const tavilyRes = await fetch('https://api.tavily.com/search', {
+        const res = await fetch('https://api.tavily.com/search', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + state.conn.tavilyApiKey.trim()
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            query: `${queryInput} 招聘 岗位职责 薪资`,
+            api_key: state.conn.tavilyApiKey.trim(),
+            query: finalQuery,
             search_depth: 'advanced',
-            max_results: 10,
+            max_results: 8,
             time_range: state.timeRange,
-            include_domains: domains,
-            include_published_date: true,
-            chunks_per_source: 3
+            include_domains: domains
           })
         });
-
-        if (!tavilyRes.ok) {
-          if (tavilyRes.status === 401) throw new Error('Tavily API Key 无效 (401)，请检查是否以 tvly- 开头');
-          if (tavilyRes.status === 429) throw new Error('Tavily 本月免费额度已用完或请求过快 (429)');
-          throw new Error(`Tavily 搜索接口返回错误 (HTTP ${tavilyRes.status})`);
-        }
-
-        const tavilyData = await tavilyRes.json();
-        const rawResults = Array.isArray(tavilyData.results) ? tavilyData.results : [];
-
-        if (!rawResults.length) {
-          updateSearchProgress(false);
-          errBox.innerHTML = `<div class="error-banner">在当前白名单和时效范围内暂未搜到新岗。建议把时效放宽到「近 30 天」或精简一下岗位关键词再试。</div>`;
+        if (!res.ok) throw new Error(res.status === 401 ? 'Tavily Key 无效 (401)' : `Tavily 搜索失败 (HTTP ${res.status})`);
+        const data = await res.json();
+        const rawList = Array.isArray(data.results) ? data.results : [];
+        if (!rawList.length) {
+          errBox.innerHTML = `<div class="error-banner">当前白名单与时效内暂未搜到新岗，建议放宽至「近 30 天」或精简岗位词再试。</div>`;
           return;
         }
 
-        // Step 2: 本地 URL 去重 & 明显过期初筛
         const existingUrls = new Set(state.jobs.map(j => j.source_url).filter(Boolean));
-        const toAnalyze = [];
-        const filtered = [];
-
-        for (const item of rawResults) {
-          const url = (item.url || '').trim();
-          const title = (item.title || '未命名页面').trim();
-          const pubDate = item.published_date ? String(item.published_date).slice(0, 10) : '';
-          if (existingUrls.has(url)) {
-            filtered.push({ title, url, reason: '已在你的岗位库中（自动去重）' });
-            continue;
-          }
-          if (isDateClearlyExpired(pubDate, state.timeRange)) {
-            filtered.push({ title, url, reason: `发布日期 ${pubDate} 已超出当前时效窗口` });
-            continue;
-          }
-          toAnalyze.push({ title, url, content: (item.content || '').trim(), pubDate });
-        }
-
-        // Step 3: 逐条用 DeepSeek 核验时效、过滤非岗并排雷打分
         const surviving = [];
+        let dropped = 0;
         const today = getTodayStr();
         const useAI = !!state.conn.aiApiKey;
 
-        for (let i = 0; i < toAnalyze.length; i++) {
-          const item = toAnalyze[i];
-          const pct = 25 + Math.round(((i + 1) / Math.max(1, toAnalyze.length)) * 70);
-          updateSearchProgress(true, `找到 ${toAnalyze.length} 条官网/地方站信息，正在用 ${useAI ? 'DeepSeek' : '本地引擎'} 核验时效并排雷 (${i + 1}/${toAnalyze.length})...`, pct);
+        for (let i = 0; i < rawList.length; i++) {
+          const item = rawList[i];
+          if (existingUrls.has(item.url)) { dropped++; continue; }
+          const pct = 25 + Math.round(((i + 1) / rawList.length) * 70);
+          document.getElementById('searchProgressFill').style.width = pct + '%';
+          document.getElementById('searchProgressText').textContent = `正在用 ${useAI ? 'DeepSeek' : '本地引擎'} 核验时效、门槛与技能 (${i + 1}/${rawList.length})...`;
 
           const domain = extractDomain(item.url);
           if (useAI) {
             try {
-              const sysPrompt = `你是严谨的中国职场求职排雷与时效核验专家。今天是 ${today}。
-请分析这条来自靠谱官网的搜索结果，严格输出合法 JSON（不要 Markdown 代码块）：
-1. 时效核验：如果标题或正文明显是往年招聘（如 2023/2024/2025 年）、已过截止日期或陈年公告，必须设 is_fresh: false, is_valid_job: false，并在 reject_reason 说明原因。
-2. 真实岗位核验：如果只是网站首页、栏目导航、新闻资讯或广告页而非具体岗位/招聘公告，设 is_valid_job: false 并写明 reject_reason。
-3. 有效岗位则提取全部 10 项字段并严格打分。
-${buildScoringPromptRules()}
-
-输出 JSON 格式：
-{
-  "is_valid_job": true,
-  "is_fresh": true,
-  "reject_reason": "",
-  "detected_date": "YYYY-MM-DD 或 近期更新",
-  "title": "岗位全称",
-  "company": "公司简称",
-  "salary_detail": "薪资结构（未写填未注明）",
-  "location": "城市与片区",
-  "schedule": "明确双休/大小周/单休/排班轮休/未注明",
-  "employment_type": "企业直招/疑似外包/劳务派遣/实习兼职",
-  "benefits": "五险一金情况",
-  "requirements": "学历/经验/技能要求",
-  "core_duties": ["核心动作1", "核心动作2"],
-  "red_flags": [{"level": "red或yellow", "tag": "标签", "reason": "原文依据"}],
-  "interview_questions": ["面试必问1", "面试必问2"],
-  "dimensions": {"purity": 20, "schedule": 20, "salary": 15, "location": 12, "clarity": 12},
-  "score": 80,
-  "verdict": "一句话犀利结论"
-}`;
-              const userText = `来源域名：${domain}\n发布日期字段：${item.pubDate || '未知'}\n标题：${item.title}\n链接：${item.url}\n正文摘要：${item.content}`;
-              const parsed = await callDeepSeek(sysPrompt, userText);
-
-              if (!parsed.is_valid_job || !parsed.is_fresh) {
-                filtered.push({ title: item.title, url: item.url, reason: parsed.reject_reason || (!parsed.is_fresh ? 'AI 判定为过期/陈年信息' : 'AI 判定非具体岗位页面') });
-                continue;
-              }
-              const dDate = parsed.detected_date || item.pubDate || '近期更新';
-              const job = normalizeJob(parsed, {
-                source: `官网搜·${domain} (${dDate})`,
-                source_url: item.url,
-                raw_jd: `${item.title}\n\n${item.content}`
-              });
-              surviving.push({ job, domain, dateLabel: dDate, saved: false });
-            } catch (aiErr) {
-              // 单条 AI 失败自动降级本地引擎
-              const localRes = analyzeLocalRule(`${item.title}\n${item.content}`, {
-                title: item.title, source: `官网搜·${domain} (${item.pubDate || '近期'})`,
-                source_url: item.url, published_date: item.pubDate
-              });
-              if (!localRes.is_fresh) {
-                filtered.push({ title: item.title, url: item.url, reason: localRes.reject_reason });
-              } else {
-                surviving.push({ job: localRes.job, domain, dateLabel: localRes.detected_date, saved: false });
-              }
+              const sysPrompt = `你是求职排雷与技能拆解专家。今天是 ${today}。请严格输出 JSON（无 Markdown）：
+1. 若是往年陈旧信息、已过期公告或非具体招聘页，设 is_valid_job: false。
+2. 核验是否符合用户学历/经验门槛，拆解核心技能与 3 步准备方案。
+${buildPromptRules()}
+输出结构：
+{"is_valid_job":true,"title":"","company":"","salary_detail":"","location":"","schedule":"","employment_type":"","benefits":"","requirements":"","education_req":"","experience_req":"","threshold_match":"符合门槛/可冲一冲/门槛超纲","core_duties":[""],"red_flags":[{"level":"red/yellow","tag":"","reason":""}],"interview_questions":[""],"dimensions":{"purity":20,"schedule":20,"salary":15,"location":12,"clarity":12},"score":80,"verdict":"","required_skills":[{"name":"","level":"入门够用/熟练掌握/核心必备","desc":""}],"bonus_skills":[""],"prep_plan":[{"stage":"","action":"","deliverable":""}],"resume_tips":""}`;
+              const parsed = await callDeepSeek(sysPrompt, `来源：${domain}\n标题：${item.title}\n摘要：${item.content}`);
+              if (!parsed.is_valid_job) { dropped++; continue; }
+              surviving.push(normalizeJob(parsed, { source: `官网雷达·${domain}`, source_url: item.url, raw_jd: `${item.title}\n\n${item.content}` }));
+            } catch (e) {
+              surviving.push(analyzeLocalRule(`${item.title}\n${item.content}`, { title: item.title, source: `官网雷达·${domain}`, source_url: item.url }));
             }
           } else {
-            const localRes = analyzeLocalRule(`${item.title}\n${item.content}`, {
-              title: item.title, source: `官网搜·${domain} (${item.pubDate || '近期'})`,
-              source_url: item.url, published_date: item.pubDate
-            });
-            if (!localRes.is_fresh) {
-              filtered.push({ title: item.title, url: item.url, reason: localRes.reject_reason });
-            } else {
-              surviving.push({ job: localRes.job, domain, dateLabel: localRes.detected_date, saved: false });
-            }
+            surviving.push(analyzeLocalRule(`${item.title}\n${item.content}`, { title: item.title, source: `官网雷达·${domain}`, source_url: item.url }));
           }
         }
 
-        surviving.sort((a, b) => b.job.score - a.job.score);
-        state.searchResults = surviving;
-        state.filteredResults = filtered;
-        state.searchStats = { total: rawResults.length, kept: surviving.length, dropped: filtered.length };
-        renderSearchResults();
+        surviving.sort((a, b) => b.score - a.score);
+        state.radarQueue = surviving;
+        state.radarStats = { total: rawList.length, kept: surviving.length, dropped };
+        renderRadarQueue();
         showToast(`检索完成：筛出 ${surviving.length} 条新鲜靠谱岗位`);
       } catch (err) {
-        const msg = err.message.includes('Failed to fetch')
-          ? '网络请求失败：手机直连 Tavily 若受限，请确认网络环境后重试。'
-          : err.message;
-        errBox.innerHTML = `<div class="error-banner"><strong>搜索出错：</strong>${esc(msg)}</div>`;
+        errBox.innerHTML = `<div class="error-banner"><strong>搜索出错：</strong>${esc(err.message)}</div>`;
       } finally {
         btn.disabled = false;
-        updateSearchProgress(false);
+        progBox.classList.remove('show');
       }
     }
 
-    /** 演示模式：未填 Tavily Key 时一键预览靠谱官网搜效果 */
-    function runDemoOneClickSearch() {
-      const today = getTodayStr();
-      const demo1 = normalizeJob({
-        title: '综合行政与运营专员（国企直招）',
-        company: '广州数字产业发展集团',
-        salary_detail: '7k-8.5k·六险二金',
-        location: '广州·海珠区·琶洲',
-        schedule: '明确双休',
-        employment_type: '企业直招',
-        benefits: '入职全额五险一金+补充医疗',
-        requirements: '本科及以上 · 1年行政/运营经验 · 熟练Office',
-        core_duties: ['负责部门日常行政事务、会议纪要与公文流转', '协助整理业务运营月度数据报表与台账', '对接内部跨部门活动物料协调'],
-        red_flags: [],
-        interview_questions: ['请问该岗位是集团正式编制还是劳务合同？', '团队日常工作节奏如何，年底是否有固定绩效奖金？'],
-        dimensions: { purity: 25, schedule: 25, salary: 19, location: 15, clarity: 14 },
-        score: 94,
-        verdict: '央国企官方直招，双休且福利极佳，无任何排雷风险，强烈推荐。'
-      }, { source: `官网搜·iguopin.com (${today})`, source_url: 'https://www.iguopin.com', raw_jd: '演示岗位数据' });
-
-      const demo2 = normalizeJob({
-        title: '新媒体内容运营',
-        company: '珠江文创科技',
-        salary_detail: '6.5k-8k',
-        location: '广州·天河区·体育中心',
-        schedule: '明确双休',
-        employment_type: '企业直招',
-        benefits: '五险一金（未写比例）',
-        requirements: '大专及以上 · 熟悉公众号/小红书排版',
-        core_duties: ['负责品牌官方公众号及小红书日常图文更新', '跟踪阅读互动数据并输出周度复盘'],
-        red_flags: [{ level: 'yellow', tag: '隐性加班预警', reason: '大促活动期间需配合弹性加班' }],
-        interview_questions: ['大促期间弹性加班是否有调休？', '公积金缴纳比例和基数是多少？'],
-        dimensions: { purity: 24, schedule: 21, salary: 16, location: 15, clarity: 13 },
-        score: 81,
-        verdict: '企业官方招聘系统直招，整体靠谱，面试时核实大促加班调休即可。'
-      }, { source: `官网搜·mokahr.com (${today})`, source_url: 'https://www.mokahr.com', raw_jd: '演示岗位数据' });
-
-      state.searchResults = [
-        { job: demo1, domain: 'iguopin.com', dateLabel: today, saved: false },
-        { job: demo2, domain: 'mokahr.com', dateLabel: today, saved: false }
-      ];
-      state.filteredResults = [
-        { title: '2024年广州某公司秋季招聘简章', url: 'https://example.com', reason: 'AI 判定为往年陈旧信息（含 2024 年字样）' },
-        { title: '高薪诚聘管培生/课程顾问月入过万', url: 'https://example.com', reason: '命中隐性销售红灯，自动拦截' }
-      ];
-      state.searchStats = { total: 4, kept: 2, dropped: 2 };
+    function runDemoRadarSearch() {
       document.getElementById('tavilyGuideBox').style.display = 'none';
-      renderSearchResults();
-      showToast('已加载模拟搜索结果（演示模式）');
+      const demoJob1 = normalizeJob({
+        title: '品牌内容编辑（本科/经验不限）',
+        company: '岭南数字传媒集团',
+        salary_detail: '6.5k-8.5k', location: '广州·越秀区', schedule: '明确双休', employment_type: '企业直招',
+        benefits: '五险一金+餐补', requirements: '本科及以上 · 经验不限/应届可投',
+        education_req: '本科及以上', experience_req: '经验不限 / 应届可投', threshold_match: '符合门槛',
+        core_duties: ['负责官方公众号日常选题策划与推文编辑', '协助整理月度内容传播数据报表'],
+        red_flags: [], interview_questions: ['团队每周推文产量和审核流程是怎样的？'],
+        dimensions: { purity: 25, schedule: 25, salary: 17, location: 15, clarity: 13 }, score: 92,
+        verdict: '国企背景官方直招，符合本科不限经验门槛，双休福利全。',
+        required_skills: [
+          { name: '文案撰写与图文排版', level: '核心必备', desc: '独立完成公众号排版与长图文润色' },
+          { name: 'Excel数据透视与报表', level: '入门够用', desc: '统计月度阅读与转发数据' }
+        ],
+        bonus_skills: ['基础摄影剪辑', 'AI辅助选题'],
+        prep_plan: [
+          { stage: '技能速成', action: '练习秀米排版规范与标题拟定技巧', deliverable: '2 篇完整排版样稿' },
+          { stage: '作品准备', action: '整理个人文章或校园公众号推文链接', deliverable: '作品集 PDF' },
+          { stage: '面试演练', action: '准备对该公司近期公众号内容的优化建议', deliverable: '3 点具体改进提纲' }
+        ],
+        resume_tips: '重点突出文字功底、过往推文阅读量或校媒排版经历。'
+      }, { source: '官网雷达·iguopin.com', source_url: 'https://www.iguopin.com' });
+
+      state.radarQueue = [demoJob1];
+      state.radarStats = { total: 4, kept: 1, dropped: 3 };
+      renderRadarQueue();
+      showToast('已加载模拟官网雷达结果');
     }
 
-    function renderSearchResults() {
-      const sec = document.getElementById('searchResultsSection');
-      if (!state.searchStats) { sec.style.display = 'none'; return; }
+    function renderRadarQueue() {
+      const sec = document.getElementById('radarQueueSection');
+      if (!state.radarStats) { sec.style.display = 'none'; return; }
       sec.style.display = 'block';
+      document.getElementById('radarQueueCount').textContent = `${state.radarQueue.length} 条待筛`;
+      document.getElementById('radarSummaryBox').innerHTML = `<div style="font-size:12px;color:var(--emerald);background:var(--emerald-soft);padding:8px 11px;border-radius:10px;margin-bottom:10px;">
+        ✅ 共检索 ${state.radarStats.total} 条 · 筛出 <strong>${state.radarQueue.length}</strong> 条有效新岗 · 自动拦截 ${state.radarStats.dropped} 条陈年/重复/非岗页
+      </div>`;
 
-      const st = state.searchStats;
-      const filteredHtml = state.filteredResults.length
-        ? `<details style="margin-top:6px;"><summary style="cursor:pointer;font-weight:600;">查看被自动拦截的 ${st.dropped} 条陈年/非岗信息 ▾</summary>
-            <div class="filtered-box">
-              ${state.filteredResults.map(f => `<div style="margin-bottom:4px;">• <strong>${esc(f.title)}</strong> — ${esc(f.reason)}</div>`).join('')}
-            </div></details>`
-        : '';
-
-      document.getElementById('searchSummaryBanner').innerHTML = `
-        <div><strong>✅ 检索完成：</strong>共检索 ${st.total} 条 · 筛选出 <strong>${st.kept}</strong> 条新鲜靠谱岗位 · 自动拦截 ${st.dropped} 条陈年/非岗/重复信息</div>
-        ${filteredHtml}
-      `;
-
-      const listEl = document.getElementById('searchResultList');
-      if (!state.searchResults.length) {
-        listEl.innerHTML = `<div class="card empty-state">本轮检索到的页面均被判定为陈旧或非具体岗位，建议调整关键词或把时效放宽至「近 30 天」重试。</div>`;
+      const list = document.getElementById('radarQueueList');
+      if (!state.radarQueue.length) {
+        list.innerHTML = `<div class="card empty-state">待筛队列已处理完毕！</div>`;
         return;
       }
 
-      listEl.innerHTML = state.searchResults.map((item, idx) => {
-        const j = item.job;
+      list.innerHTML = state.radarQueue.map((j, idx) => {
         const tier = getTier(j.score);
-        const domInfo = getDomainBadgeInfo(item.domain);
-        const flagsHtml = (j.red_flags || []).map(f => `
-          <div class="flag-item ${f.level === 'red' ? 'red' : 'yellow'}">
-            <strong>${f.level === 'red' ? '🔴 红灯' : '🟡 黄灯'} · ${esc(f.tag)}</strong>
-            ${f.reason ? `：${esc(f.reason)}` : ''}
-          </div>`).join('');
-
         return `
           <article class="job-card tier-${tier.key}">
-            <div class="job-top-badges">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;">
               <span class="badge badge-${tier.key}">${j.score}分 · ${tier.label}</span>
-              <span class="badge badge-indigo">${domInfo.icon} ${esc(domInfo.domain)}</span>
-              <span class="badge badge-slate">📅 ${esc(item.dateLabel)}</span>
+              ${getThresholdBadge(j.threshold_match)}
+              <span class="badge badge-slate">${esc(j.source)}</span>
             </div>
-            <div class="job-head">
-              <div>
-                <h3 class="job-title">${esc(j.title)}</h3>
-                <div class="job-company">${esc(j.company)}</div>
-              </div>
-            </div>
+            <h3 class="job-title">${esc(j.title)}</h3>
+            <div class="job-company">${esc(j.company)} · ${esc(j.salary_detail)} · ${esc(j.schedule)}</div>
             <div class="meta-tags">
-              <span class="meta-tag">${esc(j.salary_detail)}</span>
-              <span class="meta-tag">${esc(j.schedule)}</span>
-              <span class="meta-tag">${esc(j.location)}</span>
-              <span class="meta-tag">${esc(j.employment_type)}</span>
+              ${(j.required_skills || []).slice(0, 3).map(s => `<span class="skill-pill">⚡ ${esc(s.name)}</span>`).join('')}
             </div>
             <div class="verdict-box">${esc(j.verdict)}</div>
-            ${flagsHtml}
-            <details class="mini-details">
-              <summary>展开核心职责与面试必问 ▾</summary>
-              <div style="margin-top:6px;"><strong>核心职责：</strong></div>
-              <ul class="bullet-list">${(j.core_duties || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
-              <div style="margin-top:6px;"><strong>面试必问：</strong></div>
-              <ul class="bullet-list">${(j.interview_questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
-            </details>
             <div class="job-foot">
-              <a href="${esc(j.source_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🔗 查看原官网</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openJobDetailModal(state.radarQueue[${idx}], true, ${idx})">查看技能与准备</button>
               <div class="btn-row">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="dismissSearchResult(${idx})">忽略</button>
-                <button type="button" class="btn btn-primary btn-sm" ${item.saved ? 'disabled' : ''} onclick="saveSearchResult(${idx})">
-                  ${item.saved ? '✓ 已入库' : '⭐ 存入岗位库'}
-                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="dismissRadarJob(${idx})">忽略</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveRadarJob(${idx})">留存到岗位库</button>
               </div>
             </div>
           </article>`;
       }).join('');
     }
 
-    async function saveSearchResult(idx) {
-      const item = state.searchResults[idx];
-      if (!item || item.saved) return;
-      item.saved = true;
-      state.jobs.unshift(item.job);
+    async function saveRadarJob(idx) {
+      const job = state.radarQueue[idx];
+      if (!job) return;
+      state.radarQueue.splice(idx, 1);
+      state.jobs.unshift(job);
       saveLocal();
-      renderSearchResults();
+      renderRadarQueue();
       renderLibrary();
-      showToast('已存入岗位库');
-      try { await supaUpsertJob(item.job); } catch (e) { showToast('已存本机，但云端同步失败'); }
+      renderPrepHub();
+      showToast('已留存到岗位库并更新备战雷达');
+      try { await supaUpsertJob(job); } catch (e) {}
     }
-
-    function dismissSearchResult(idx) {
-      state.searchResults.splice(idx, 1);
-      renderSearchResults();
-    }
-
-    function jumpPlatform(p) {
-      const city = state.rules.target_city || '广州';
-      const rawKw = document.getElementById('oneClickQuery').value.trim() || `${city} ${state.rules.target_roles[0] || '运营助理'}`;
-      const urls = {
-        boss: `https://www.zhipin.com/web/geek/job?query=${encodeURIComponent(rawKw)}`,
-        zhilian: `https://sou.zhaopin.com/?kw=${encodeURIComponent(rawKw)}`,
-        '51job': `https://we.51job.com/pc/search?keyword=${encodeURIComponent(rawKw)}`,
-        iguopin: `https://www.iguopin.com/job?keyword=${encodeURIComponent(rawKw)}`,
-        jobcn: `https://www.jobcn.com/search/result.xhtml?s=search%2Ftop&kw=${encodeURIComponent(rawKw)}`,
-        gdhrss: `https://ggfw.hrss.gd.gov.cn/recruitment/internet/main/#/home`,
-        xhs: `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(rawKw + ' 招聘 双休')}`,
-        weixin: `https://weixin.sogou.com/weixin?type=2&query=${encodeURIComponent(rawKw + ' 招聘 -销售 -外包')}`
-      };
-      window.open(urls[p], '_blank', 'noopener,noreferrer');
-    }
+    function dismissRadarJob(idx) { state.radarQueue.splice(idx, 1); renderRadarQueue(); }
 
     /* =====================================================================
-       七、Tab 2: 快捕与手动排雷
+       七、Tab 2: 快捕（排雷 + 门槛 + 技能拆解 + 3步备战）
        ===================================================================== */
     function loadSample(idx) {
       const s = SAMPLE_JDS[idx];
-      if (!s) return;
       document.getElementById('capSource').value = s.source;
       document.getElementById('capRawJd').value = s.text;
       document.getElementById('captureErrorBox').innerHTML = '';
-      showToast('已填入测试样本，点击下方按钮解析');
+      showToast('已载入测试样本，点击下方按钮解析');
     }
-
     async function pasteClipboard() {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) { document.getElementById('capRawJd').value = text; showToast('已粘贴剪贴板内容'); }
-      } catch (e) { showToast('请直接在输入框长按粘贴'); }
+      try { const t = await navigator.clipboard.readText(); if (t) { document.getElementById('capRawJd').value = t; showToast('已粘贴'); } }
+      catch (e) { showToast('请在输入框长按粘贴'); }
     }
-
     function clearCapture() {
       document.getElementById('capRawJd').value = '';
       document.getElementById('capUrl').value = '';
@@ -1721,58 +1680,85 @@ ${buildScoringPromptRules()}
       const sourceUrl = document.getElementById('capUrl').value.trim();
       const errBox = document.getElementById('captureErrorBox');
       errBox.innerHTML = '';
-
-      if (!rawJd) { showToast('请先粘贴 JD 岗位原文'); return; }
+      if (!rawJd) { showToast('请先粘贴 JD 原文'); return; }
 
       const btn = document.getElementById('btnAnalyzeJD');
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span> 正在深度排雷...';
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 正在深度排雷与拆解技能...';
 
       try {
         let job;
-        let engineLabel = 'DeepSeek AI';
         if (state.conn.aiApiKey) {
-          const sysPrompt = `你是犀利严谨的中国职场求职排雷专家。请严格按用户标尺将 JD 解析为合法 JSON（不要 Markdown 代码块）。
-${buildScoringPromptRules()}
+          const sysPrompt = `你是犀利的中国职场求职排雷与技能备战专家。请严格按用户标尺将 JD 解析为合法 JSON（不要 Markdown 代码块）。
+${buildPromptRules()}
 输出 JSON 结构：
-{
-  "title": "岗位全称", "company": "公司简称", "salary_detail": "真实薪资结构",
-  "location": "城市·区·商圈", "schedule": "明确双休/大小周/单休/排班轮休/未注明",
-  "employment_type": "企业直招/疑似外包/劳务派遣/实习兼职", "benefits": "五险一金情况",
-  "requirements": "学历/年限/核心技能", "core_duties": ["去水版动作1", "动作2"],
-  "red_flags": [{"level": "red或yellow", "tag": "标签", "reason": "原文依据"}],
-  "interview_questions": ["面试必问1", "面试必问2"],
-  "dimensions": {"purity": 20, "schedule": 20, "salary": 15, "location": 12, "clarity": 12},
-  "score": 80, "verdict": "一句话犀利结论"
-}`;
+{"title":"","company":"","salary_detail":"","location":"","schedule":"明确双休/大小周/单休/排班轮休/未注明","employment_type":"企业直招/疑似外包/劳务派遣/实习兼职","benefits":"","requirements":"","education_req":"如本科及以上","experience_req":"如经验不限/接受应届","threshold_match":"符合门槛/可冲一冲/门槛超纲","core_duties":["动作1","动作2"],"red_flags":[{"level":"red/yellow","tag":"","reason":"原文依据"}],"interview_questions":["面试必问1","面试必问2"],"dimensions":{"purity":20,"schedule":20,"salary":15,"location":12,"clarity":12},"score":80,"verdict":"一句话结论","required_skills":[{"name":"技能名","level":"入门够用/熟练掌握/核心必备","desc":"具体怎么用"}],"bonus_skills":["加分项1","加分项2"],"prep_plan":[{"stage":"第1步 技能速成","action":"具体做法","deliverable":"可交付成果"},{"stage":"第2步 简历与作品","action":"","deliverable":""},{"stage":"第3步 面试与排雷","action":"","deliverable":""}],"resume_tips":"无直接经验时如何扬长避短"}`;
           const parsed = await callDeepSeek(sysPrompt, rawJd);
           job = normalizeJob(parsed, { source, source_url: sourceUrl, raw_jd: rawJd });
         } else {
-          engineLabel = '本地规则引擎（未配 DeepSeek Key）';
-          job = analyzeLocalRule(rawJd, { source, source_url: sourceUrl }).job;
+          job = analyzeLocalRule(rawJd, { source, source_url: sourceUrl });
         }
         state.draftJob = job;
-        renderCapturePreview(job, engineLabel);
-        showToast('排雷解析完成');
+        renderCapturePreview(job);
+        showToast('排雷与技能拆解完成');
       } catch (err) {
-        errBox.innerHTML = `<div class="error-banner"><strong>AI 解析失败：</strong>${esc(err.message)}，已为你自动切换本地引擎速算。</div>`;
-        state.draftJob = analyzeLocalRule(rawJd, { source, source_url: sourceUrl }).job;
-        renderCapturePreview(state.draftJob, '本地规则引擎（降级）');
+        errBox.innerHTML = `<div class="error-banner">AI 解析异常（${esc(err.message)}），已自动切回本地引擎速算。</div>`;
+        state.draftJob = analyzeLocalRule(rawJd, { source, source_url: sourceUrl });
+        renderCapturePreview(state.draftJob);
       } finally {
-        btn.disabled = false;
-        btn.textContent = '🤖 DeepSeek AI 深度排雷';
+        btn.disabled = false; btn.textContent = '🤖 AI 深度排雷 + 技能拆解';
       }
     }
 
-    function renderCapturePreview(job, engineLabel) {
+    function buildSkillAndPrepHTML(job) {
+      const skillsHtml = (job.required_skills || []).length
+        ? job.required_skills.map(s => `
+            <div class="skill-row">
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;color:var(--text-main);">${esc(s.name)}</div>
+                <div style="font-size:11px;color:var(--text-sub);">${esc(s.desc || '')}</div>
+              </div>
+              <span class="badge ${s.level==='核心必备'?'badge-rose':(s.level==='熟练掌握'?'badge-indigo':'badge-slate')}">${esc(s.level || '必备')}</span>
+            </div>`).join('')
+        : '<div style="font-size:12px;color:var(--text-muted);">暂无技能拆解</div>';
+
+      const bonusHtml = (job.bonus_skills || []).length
+        ? `<div style="margin-top:8px;font-size:11px;color:var(--text-sub);"><strong>加分项：</strong>${job.bonus_skills.map(b => `<span class="meta-tag" style="margin-right:4px;">+ ${esc(b)}</span>`).join('')}</div>` : '';
+
+      const prepHtml = (job.prep_plan || []).map((p, i) => `
+        <div class="prep-step">
+          <div class="step-num">${i + 1}</div>
+          <div style="flex:1;font-size:12px;">
+            <div style="font-weight:700;color:var(--text-main);">${esc(p.stage)}</div>
+            <div style="color:var(--text-sub);margin:2px 0;">${esc(p.action)}</div>
+            <div style="color:var(--primary);font-weight:600;">🎯 产出物：${esc(p.deliverable)}</div>
+          </div>
+        </div>`).join('');
+
+      return `
+        <div class="sub-card">
+          <div class="sub-card-title">🛠️ 核心技能拆解</div>
+          ${skillsHtml}
+          ${bonusHtml}
+        </div>
+        <div class="sub-card">
+          <div class="sub-card-title">🚀 怎么准备这个岗位（3步实操）</div>
+          ${prepHtml || '<div style="font-size:12px;color:var(--text-muted);">暂无准备步骤</div>'}
+          ${job.resume_tips ? `<div style="margin-top:8px;padding:7px 9px;background:#eef2ff;border-radius:8px;font-size:12px;color:#3730a3;"><strong>📝 简历扬长避短：</strong>${esc(job.resume_tips)}</div>` : ''}
+          <div style="margin-top:8px;font-size:12px;"><strong>💬 面试必问排雷：</strong>
+            <ul class="bullet-list">${(job.interview_questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+    }
+
+    function renderCapturePreview(job) {
       const tier = getTier(job.score);
       const d = job.dimensions || {};
       const dims = [
-        { name: '岗位纯粹度', v: d.purity || 0, m: 25 },
+        { name: '非销售纯粹度', v: d.purity || 0, m: 25 },
         { name: '作息与双休', v: d.schedule || 0, m: 25 },
         { name: '薪资与福利', v: d.salary || 0, m: 20 },
         { name: '地点与通勤', v: d.location || 0, m: 15 },
-        { name: '门槛与职责', v: d.clarity || 0, m: 15 }
+        { name: '门槛与清晰度', v: d.clarity || 0, m: 15 }
       ];
       const flagsHtml = (job.red_flags && job.red_flags.length)
         ? job.red_flags.map(f => `<div class="flag-item ${f.level === 'red' ? 'red' : 'yellow'}"><strong>${f.level === 'red' ? '🔴 红灯' : '🟡 黄灯'} · ${esc(f.tag)}</strong>：${esc(f.reason)}</div>`).join('')
@@ -1782,105 +1768,81 @@ ${buildScoringPromptRules()}
       box.style.display = 'block';
       box.innerHTML = `
         <div class="card">
-          <div class="score-banner">
-            <div style="flex:1;min-width:0;">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;">
                 <span class="badge badge-${tier.key}">${tier.label}</span>
-                <span class="badge badge-slate">${esc(engineLabel)}</span>
+                ${getThresholdBadge(job.threshold_match)}
               </div>
-              <div style="font-size:15px;font-weight:700;">${esc(job.title)}</div>
-              <div style="font-size:12px;color:var(--text-sub);">${esc(job.verdict)}</div>
+              <h3 class="job-title">${esc(job.title)}</h3>
+              <div class="job-company">${esc(job.company)} · ${esc(job.education_req)} · ${esc(job.experience_req)}</div>
             </div>
-            <div class="score-ring badge-${tier.key}">
-              <span class="num">${job.score}</span><span class="lbl">匹配分</span>
-            </div>
+            <div class="badge badge-${tier.key}" style="font-size:18px;padding:8px 12px;border-radius:12px;">${job.score}分</div>
           </div>
+          <div class="verdict-box">${esc(job.verdict)}</div>
           ${flagsHtml}
-          <div class="dim-grid" style="margin-top:12px;">
+          <div class="meta-tags">
+            <span class="meta-tag">${esc(job.salary_detail)}</span>
+            <span class="meta-tag">${esc(job.schedule)}</span>
+            <span class="meta-tag">${esc(job.location)}</span>
+            <span class="meta-tag">${esc(job.employment_type)}</span>
+            <span class="meta-tag">${esc(job.benefits)}</span>
+          </div>
+          <div class="dim-grid">
             ${dims.map(x => `<div><div class="dim-top"><span>${x.name}</span><span><strong>${x.v}</strong>/${x.m}</span></div><div class="dim-track"><div class="dim-fill" style="width:${Math.round(x.v/x.m*100)}%;"></div></div></div>`).join('')}
           </div>
-          <div class="edit-grid">
-            <div><label class="form-label">岗位名称</label><input id="edTitle" class="input" value="${esc(job.title)}" /></div>
-            <div><label class="form-label">公司简称</label><input id="edCompany" class="input" value="${esc(job.company)}" /></div>
-            <div><label class="form-label">真实薪资</label><input id="edSalary" class="input" value="${esc(job.salary_detail)}" /></div>
-            <div><label class="form-label">地点通勤</label><input id="edLoc" class="input" value="${esc(job.location)}" /></div>
-            <div>
-              <label class="form-label">作息排班</label>
-              <select id="edSched" class="select">
-                ${['明确双休','大小周','单休','排班轮休','未注明'].map(o => `<option value="${o}" ${job.schedule===o?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="form-label">用工性质</label>
-              <select id="edType" class="select">
-                ${['企业直招','疑似外包','劳务派遣','实习兼职'].map(o => `<option value="${o}" ${job.employment_type===o?'selected':''}>${o}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-          <div class="form-label" style="margin-top:8px;">面试必问清单</div>
-          <ul class="bullet-list">${(job.interview_questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
-          <button type="button" class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveDraftToLibrary()">💾 存入云端岗位库</button>
+          ${buildSkillAndPrepHTML(job)}
+          <button type="button" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveDraftToLibrary()">💾 存入岗位库并同步云端</button>
         </div>`;
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     async function saveDraftToLibrary() {
       if (!state.draftJob) return;
-      const job = {
-        ...state.draftJob,
-        title: document.getElementById('edTitle').value.trim() || state.draftJob.title,
-        company: document.getElementById('edCompany').value.trim() || state.draftJob.company,
-        salary_detail: document.getElementById('edSalary').value.trim() || state.draftJob.salary_detail,
-        location: document.getElementById('edLoc').value.trim() || state.draftJob.location,
-        schedule: document.getElementById('edSched').value,
-        employment_type: document.getElementById('edType').value,
-        status: 'saved',
-        created_at: new Date().toISOString()
-      };
-      state.jobs.unshift(job);
+      state.jobs.unshift(state.draftJob);
       saveLocal();
+      const savedJob = state.draftJob;
       clearCapture();
       renderLibrary();
+      renderPrepHub();
       switchTab('library');
-      showToast('已存入岗位库');
-      try { await supaUpsertJob(job); } catch (e) { showToast('已存本机，云端同步失败'); }
+      showToast('已存入岗位库并更新备战中心');
+      try { await supaUpsertJob(savedJob); } catch (e) {}
     }
 
     /* =====================================================================
-       八、Tab 3: 岗位库与横向对比
+       八、Tab 3: 岗位库、详情抽屉与横向对比
        ===================================================================== */
     function renderLibrary() {
       const all = state.jobs;
+      const showGray = document.getElementById('libShowGrayToggle').checked;
       const filters = [
         { id: 'valid', label: `全部有效 (${all.filter(j => j.score >= 40).length})` },
-        { id: 'green', label: `🟢 优先≥80 (${all.filter(j => j.score >= 80).length})` },
-        { id: 'blue', label: `🔵 备选60-79 (${all.filter(j => j.score >= 60 && j.score < 80).length})` },
-        { id: 'weekend', label: `📅 明确双休 (${all.filter(j => j.schedule === '明确双休').length})` },
-        { id: 'gray', label: `⚠️ 显示高危≤39 (${all.filter(j => j.score < 40).length})` }
+        { id: 'threshold', label: `✓ 符合门槛 (${all.filter(j => j.threshold_match === '符合门槛' && j.score >= 40).length})` },
+        { id: 'green', label: `🟢 优先80+ (${all.filter(j => j.score >= 80).length})` },
+        { id: 'weekend', label: `📅 明确双休 (${all.filter(j => j.schedule === '明确双休').length})` }
       ];
       document.getElementById('libFilterChips').innerHTML = filters.map(f => `
-        <button type="button" class="chip ${state.libFilter === f.id ? 'active' : ''}" onclick="setLibFilter('${f.id}')">${f.label}</button>
+        <button type="button" class="chip ${state.libFilter === f.id ? 'active' : ''}" onclick="state.libFilter='${f.id}';renderLibrary()">${f.label}</button>
       `).join('');
 
       const kw = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
-      const sort = document.getElementById('libSortSelect').value;
-
-      let list = all.filter(j => {
-        if (state.libFilter === 'valid' && j.score < 40) return false;
+      const list = all.filter(j => {
+        if (!showGray && j.score < 40) return false;
+        if (state.libFilter === 'threshold' && j.threshold_match !== '符合门槛') return false;
         if (state.libFilter === 'green' && j.score < 80) return false;
-        if (state.libFilter === 'blue' && (j.score < 60 || j.score >= 80)) return false;
         if (state.libFilter === 'weekend' && j.schedule !== '明确双休') return false;
-        if (state.libFilter === 'gray' && j.score >= 40) return false;
-        if (kw && !`${j.title} ${j.company} ${j.location} ${j.source}`.toLowerCase().includes(kw)) return false;
+        if (kw) {
+          const skillsTxt = (j.required_skills || []).map(s => s.name).join(' ');
+          if (!`${j.title} ${j.company} ${j.location} ${skillsTxt}`.toLowerCase().includes(kw)) return false;
+        }
         return true;
-      });
+      }).sort((a, b) => b.score - a.score);
 
-      list.sort((a, b) => sort === 'score' ? b.score - a.score : new Date(b.created_at || 0) - new Date(a.created_at || 0));
-      document.getElementById('libStatsText').textContent = `当前显示 ${list.length} 个岗位（勾选 2~3 个可横向对比）`;
-
+      document.getElementById('libStatsText').textContent = `显示 ${list.length} 个岗位（点卡片看技能与准备，勾 2~3 个横向对比）`;
       const container = document.getElementById('libListContainer');
       if (!list.length) {
-        container.innerHTML = `<div class="card empty-state">当前筛选下暂无岗位。<br/>去「找岗」一键搜靠谱官网，或去「快捕」粘贴 JD 吧！</div>`;
+        container.innerHTML = `<div class="card empty-state">暂无匹配岗位。去「找岗」搜靠谱官网，或去「快捕」粘贴 JD 吧！</div>`;
         updateCompareBar();
         return;
       }
@@ -1888,50 +1850,33 @@ ${buildScoringPromptRules()}
       container.innerHTML = list.map(j => {
         const tier = getTier(j.score);
         const checked = state.compareIds.includes(j.id);
-        const flagsHtml = (j.red_flags || []).map(f => `
-          <div class="flag-item ${f.level === 'red' ? 'red' : 'yellow'}">
-            <strong>${f.level === 'red' ? '🔴 红灯' : '🟡 黄灯'} · ${esc(f.tag)}</strong>${f.reason ? `：${esc(f.reason)}` : ''}
-          </div>`).join('');
-
         return `
           <article class="job-card tier-${tier.key} ${checked ? 'checked' : ''}">
-            <div class="job-head">
-              <div style="flex:1;min-width:0;">
-                <h3 class="job-title">${esc(j.title)}</h3>
-                <div class="job-company">${esc(j.company)} · ${esc(j.source || '手动快捕')}</div>
+            <div onclick="openJobDetailModalById('${j.id}')" style="cursor:pointer;">
+              <div class="job-head">
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;">
+                    ${getThresholdBadge(j.threshold_match)}
+                    <span class="badge badge-slate">${esc(j.education_req)} · ${esc(j.experience_req)}</span>
+                  </div>
+                  <h3 class="job-title">${esc(j.title)}</h3>
+                  <div class="job-company">${esc(j.company)} · ${esc(j.salary_detail)} · ${esc(j.schedule)}</div>
+                </div>
+                <span class="badge badge-${tier.key}" style="font-size:14px;padding:4px 9px;">${j.score}分</span>
               </div>
-              <span class="badge badge-${tier.key}" style="font-size:14px;padding:4px 10px;">${j.score}分</span>
+              <div class="meta-tags">
+                ${(j.required_skills || []).slice(0, 3).map(s => `<span class="skill-pill">⚡ ${esc(s.name)}</span>`).join('')}
+              </div>
+              <div class="verdict-box">${esc(j.verdict)}</div>
             </div>
-            <div class="meta-tags">
-              <span class="meta-tag">${esc(j.salary_detail)}</span>
-              <span class="meta-tag">${esc(j.schedule)}</span>
-              <span class="meta-tag">${esc(j.location)}</span>
-              <span class="meta-tag">${esc(j.benefits)}</span>
-            </div>
-            <div class="verdict-box">${esc(j.verdict)}</div>
-            ${flagsHtml}
-            <details class="mini-details">
-              <summary>展开职责、门槛与面试必问 ▾</summary>
-              <div style="margin-top:6px;"><strong>硬性门槛：</strong>${esc(j.requirements)}</div>
-              <div style="margin-top:6px;"><strong>核心职责：</strong></div>
-              <ul class="bullet-list">${(j.core_duties || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
-              <div style="margin-top:6px;"><strong>面试必问：</strong></div>
-              <ul class="bullet-list">${(j.interview_questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
-            </details>
             <div class="job-foot">
               <label class="check-pill">
                 <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCompare('${j.id}', this.checked)" />
                 <span>加入对比</span>
               </label>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <select class="select" style="width:auto;min-height:32px;padding:4px 8px;font-size:12px;" onchange="changeJobStatus('${j.id}', this.value)">
-                  <option value="saved" ${j.status==='saved'?'selected':''}>待投递</option>
-                  <option value="applied" ${j.status==='applied'?'selected':''}>已投递</option>
-                  <option value="interview" ${j.status==='interview'?'selected':''}>面试中</option>
-                  <option value="rejected" ${j.status==='rejected'?'selected':''}>已淘汰</option>
-                </select>
-                ${j.source_url ? `<a href="${esc(j.source_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="min-height:32px;padding:4px 8px;">原帖</a>` : ''}
-                <button type="button" class="btn btn-danger btn-sm" style="min-height:32px;padding:4px 8px;" onclick="deleteJob('${j.id}')">删</button>
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openJobDetailModalById('${j.id}')">技能与准备</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')">删</button>
               </div>
             </div>
           </article>`;
@@ -1939,7 +1884,35 @@ ${buildScoringPromptRules()}
       updateCompareBar();
     }
 
-    function setLibFilter(f) { state.libFilter = f; renderLibrary(); }
+    function openJobDetailModalById(id) {
+      const job = state.jobs.find(j => j.id === id);
+      if (job) openJobDetailModal(job, false, -1);
+    }
+
+    function openJobDetailModal(job, isRadar, radarIdx) {
+      const tier = getTier(job.score);
+      document.getElementById('detailModalTitle').textContent = job.title;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <span class="badge badge-${tier.key}">${job.score}分 · ${tier.label}</span>
+          ${getThresholdBadge(job.threshold_match)}
+          <span class="badge badge-slate">${esc(job.company)}</span>
+        </div>
+        <div class="meta-tags">
+          <span class="meta-tag">${esc(job.salary_detail)}</span>
+          <span class="meta-tag">${esc(job.schedule)}</span>
+          <span class="meta-tag">${esc(job.location)}</span>
+          <span class="meta-tag">${esc(job.benefits)}</span>
+          <span class="meta-tag">${esc(job.education_req)} / ${esc(job.experience_req)}</span>
+        </div>
+        ${(job.red_flags || []).map(f => `<div class="flag-item ${f.level==='red'?'red':'yellow'}"><strong>${f.level==='red'?'🔴 红灯':'🟡 黄灯'} · ${esc(f.tag)}</strong>：${esc(f.reason)}</div>`).join('')}
+        ${buildSkillAndPrepHTML(job)}
+        <div class="btn-row" style="margin-top:14px;">
+          ${job.source_url ? `<a href="${esc(job.source_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">🔗 查看原帖/官网</a>` : ''}
+          ${isRadar ? `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="closeModal('detailModal');saveRadarJob(${radarIdx})">⭐ 留存到岗位库</button>` : ''}
+        </div>`;
+      openModal('detailModal');
+    }
 
     function toggleCompare(id, checked) {
       if (checked) {
@@ -1950,9 +1923,7 @@ ${buildScoringPromptRules()}
       }
       renderLibrary();
     }
-
     function clearCompare() { state.compareIds = []; renderLibrary(); }
-
     function updateCompareBar() {
       const bar = document.getElementById('compareBar');
       const show = state.activeTab === 'library' && state.compareIds.length >= 2;
@@ -1960,22 +1931,14 @@ ${buildScoringPromptRules()}
       if (show) document.getElementById('compareBarText').textContent = `已选 ${state.compareIds.length} 个岗位`;
     }
 
-    async function changeJobStatus(id, status) {
-      const job = state.jobs.find(j => j.id === id);
-      if (!job) return;
-      job.status = status;
-      saveLocal();
-      showToast('投递状态已更新');
-      try { await supaPatchStatus(id, status); } catch (e) {}
-    }
-
     function deleteJob(id) {
-      askConfirm('删除岗位', '确定要删除这条岗位记录吗？云端也会同步移除。', async () => {
+      askConfirm('删除岗位', '确定删除这条岗位吗？云端也会同步移除。', async () => {
         state.jobs = state.jobs.filter(j => j.id !== id);
         state.compareIds = state.compareIds.filter(x => x !== id);
         saveLocal();
         renderLibrary();
-        showToast('已删除岗位');
+        renderPrepHub();
+        showToast('已删除');
         try { await supaDeleteJob(id); } catch (e) {}
       });
     }
@@ -1984,62 +1947,185 @@ ${buildScoringPromptRules()}
       const list = state.compareIds.map(id => state.jobs.find(j => j.id === id)).filter(Boolean);
       if (list.length < 2) return;
       const maxScore = Math.max(...list.map(j => j.score));
-
       const rows = [
-        { k: '匹配分', fn: j => `<strong>${j.score}分</strong>`, cls: j => j.score === maxScore && j.score >= 60 ? 'cmp-good' : (j.score < 40 ? 'cmp-bad' : '') },
+        { k: '匹配总分', fn: j => `<strong>${j.score}分</strong>`, cls: j => j.score === maxScore ? 'cmp-good' : '' },
+        { k: '学历/经验门槛', fn: j => `${esc(j.education_req)}<br/>${esc(j.experience_req)}<br/><strong>${esc(j.threshold_match)}</strong>`, cls: j => j.threshold_match === '符合门槛' ? 'cmp-good' : 'cmp-warn' },
         { k: '薪资结构', fn: j => esc(j.salary_detail), cls: () => '' },
-        { k: '作息排班', fn: j => esc(j.schedule), cls: j => j.schedule === '明确双休' ? 'cmp-good' : (j.schedule === '单休' ? 'cmp-bad' : 'cmp-warn') },
-        { k: '地点通勤', fn: j => esc(j.location), cls: j => (state.rules.target_city && j.location.includes(state.rules.target_city)) ? 'cmp-good' : '' },
-        { k: '用工性质', fn: j => esc(j.employment_type), cls: j => j.employment_type === '企业直招' ? 'cmp-good' : 'cmp-warn' },
+        { k: '作息排班', fn: j => esc(j.schedule), cls: j => j.schedule === '明确双休' ? 'cmp-good' : 'cmp-warn' },
+        { k: '地点', fn: j => esc(j.location), cls: () => '' },
         { k: '五险一金', fn: j => esc(j.benefits), cls: j => /五险一金/.test(j.benefits) ? 'cmp-good' : 'cmp-warn' },
-        { k: '硬性门槛', fn: j => esc(j.requirements), cls: () => '' },
-        { k: '排雷风险', fn: j => {
-            const r = (j.red_flags || []).filter(f => f.level === 'red').length;
-            const y = (j.red_flags || []).filter(f => f.level === 'yellow').length;
-            return (!r && !y) ? '无风险' : `红灯 ${r} / 黄灯 ${y}`;
-          }, cls: j => (j.red_flags||[]).some(f=>f.level==='red') ? 'cmp-bad' : ((j.red_flags||[]).length ? 'cmp-warn' : 'cmp-good') },
-        { k: '面试必问', fn: j => (j.interview_questions || []).slice(0, 2).map(q => `• ${esc(q)}`).join('<br/>'), cls: () => '' }
+        { k: '排雷风险', fn: j => (j.red_flags||[]).length ? `${j.red_flags.length} 项预警` : '无风险', cls: j => (j.red_flags||[]).length ? 'cmp-warn' : 'cmp-good' },
+        { k: '核心必备技能', fn: j => (j.required_skills||[]).map(s => `• ${esc(s.name)}`).join('<br/>') || '未注明', cls: () => '' },
+        { k: '准备难度建议', fn: j => j.threshold_match === '符合门槛' ? '门槛匹配，按3步速成即可冲刺' : '存在门槛差距，需补作品集', cls: j => j.threshold_match === '符合门槛' ? 'cmp-good' : 'cmp-warn' }
       ];
-
       document.getElementById('compareBody').innerHTML = `
-        <p class="section-desc">左右滑动对齐查看，绿色底纹表示优势项。</p>
         <div class="compare-wrap">
           <table class="compare-table">
-            <thead>
-              <tr>
-                <th>对比项</th>
-                ${list.map(j => `<th style="min-width:128px;"><div>${esc(j.title)}</div><div style="font-size:11px;font-weight:400;color:var(--text-muted);">${esc(j.company)}</div></th>`).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map(r => `<tr><td>${r.k}</td>${list.map(j => `<td class="${r.cls(j)}">${r.fn(j)}</td>`).join('')}</tr>`).join('')}
-            </tbody>
+            <thead><tr><th>对比项</th>${list.map(j => `<th style="min-width:120px;">${esc(j.title)}<div style="font-size:11px;font-weight:400;color:var(--text-muted);">${esc(j.company)}</div></th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr><td>${r.k}</td>${list.map(j => `<td class="${r.cls(j)}">${r.fn(j)}</td>`).join('')}</tr>`).join('')}</tbody>
           </table>
         </div>`;
       openModal('compareModal');
     }
 
     /* =====================================================================
-       九、Tab 4: 配置表单与测试连通
+       九、Tab 4: 备战中心（高频技能排行 + 行动清单 + AI 2周路线图）
+       ===================================================================== */
+    function renderPrepHub() {
+      const goodJobs = state.jobs.filter(j => j.score >= 55);
+      const skillMap = {};
+      goodJobs.forEach(j => {
+        (j.required_skills || []).forEach(s => {
+          const name = (s.name || '').trim();
+          if (!name) return;
+          if (!skillMap[name]) skillMap[name] = { name, count: 0, desc: s.desc || '' };
+          skillMap[name].count++;
+        });
+      });
+
+      const ranked = Object.values(skillMap).sort((a, b) => b.count - a.count);
+      const maxCnt = ranked.length ? ranked[0].count : 1;
+      const doneCnt = ranked.filter(s => state.prefs.checked_skills[s.name]).length;
+      const pct = ranked.length ? Math.round((doneCnt / ranked.length) * 100) : 0;
+
+      document.getElementById('prepCompletionBadge').textContent = `已掌握 ${doneCnt}/${ranked.length} (${pct}%)`;
+      document.getElementById('prepProgressBar').style.width = pct + '%';
+
+      const freqEl = document.getElementById('skillFreqList');
+      if (!ranked.length) {
+        freqEl.innerHTML = `<div class="empty-state">岗位库中暂无 ≥55 分的优质岗位，快去「找岗」或「快捕」添加吧！</div>`;
+      } else {
+        freqEl.innerHTML = ranked.map(s => {
+          const isDone = !!state.prefs.checked_skills[s.name];
+          return `
+            <div class="freq-item ${isDone ? 'done' : ''}">
+              <div class="freq-top">
+                <label class="freq-label">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSkillCheck('${esc(s.name)}', this.checked)" />
+                  <span style="${isDone ? 'text-decoration:line-through;color:var(--emerald);' : ''}">${esc(s.name)}</span>
+                </label>
+                <span class="badge badge-indigo">${s.count} 个岗位要求</span>
+              </div>
+              <div class="freq-bar-bg"><div class="freq-bar-fill" style="width:${Math.round((s.count/maxCnt)*100)}%;"></div></div>
+            </div>`;
+        }).join('');
+      }
+
+      // 汇总行动清单
+      const tasks = [];
+      goodJobs.forEach(j => {
+        (j.prep_plan || []).forEach((p, idx) => {
+          const tid = `${j.id}_${idx}`;
+          tasks.push({ id: tid, jobTitle: j.title, stage: p.stage, action: p.action, deliverable: p.deliverable });
+        });
+      });
+      const taskEl = document.getElementById('prepTaskList');
+      if (!tasks.length) {
+        taskEl.innerHTML = `<div class="empty-state">暂无备战行动项。</div>`;
+      } else {
+        taskEl.innerHTML = tasks.slice(0, 12).map(t => {
+          const isDone = !!state.prefs.checked_tasks[t.id];
+          return `
+            <div class="freq-item ${isDone ? 'done' : ''}">
+              <label class="freq-label" style="align-items:flex-start;">
+                <input type="checkbox" style="margin-top:2px;" ${isDone ? 'checked' : ''} onchange="toggleTaskCheck('${t.id}', this.checked)" />
+                <div style="font-weight:400;font-size:12px;">
+                  <div style="font-weight:700;color:var(--text-main);${isDone?'text-decoration:line-through;':''}">[${esc(t.stage)}] ${esc(t.jobTitle)}</div>
+                  <div style="color:var(--text-sub);margin:2px 0;">${esc(t.action)}</div>
+                  <div style="color:var(--primary);font-weight:600;">产出：${esc(t.deliverable)}</div>
+                </div>
+              </label>
+            </div>`;
+        }).join('');
+      }
+
+      renderSavedRoadmap();
+    }
+
+    function toggleSkillCheck(name, checked) {
+      state.prefs.checked_skills[name] = checked;
+      saveLocal();
+      renderPrepHub();
+    }
+    function toggleTaskCheck(id, checked) {
+      state.prefs.checked_tasks[id] = checked;
+      saveLocal();
+      renderPrepHub();
+    }
+
+    function renderSavedRoadmap() {
+      const el = document.getElementById('roadmapContainer');
+      const rm = state.prefs.ai_roadmap;
+      if (!rm) { el.innerHTML = ''; return; }
+      el.innerHTML = `
+        <div class="roadmap-week">
+          <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">📅 第 1 周：核心技能与工具速成</div>
+          <ul class="bullet-list">${(rm.week1 || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="roadmap-week">
+          <div style="font-weight:700;color:var(--emerald);margin-bottom:6px;">🎯 第 2 周：作品样本、简历定稿与模拟面试</div>
+          <ul class="bullet-list">${(rm.week2 || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`;
+    }
+
+    async function generatePrepRoadmap() {
+      const goodJobs = state.jobs.filter(j => j.score >= 55);
+      const topSkills = [...new Set(goodJobs.flatMap(j => (j.required_skills || []).map(s => s.name)))].slice(0, 8);
+      const btn = document.getElementById('btnGenRoadmap');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 正在生成 2 周备战计划...';
+
+      try {
+        if (state.conn.aiApiKey && goodJobs.length) {
+          const sysPrompt = `你是求职备战教练。请根据用户的学历/经验条件、目标岗位与高频技能，生成一份具体可执行的 2 周备战路线图，严格输出 JSON：{"week1":["Day1-2: ...","Day3-4: ...","Day5-7: ..."],"week2":["Day8-9: ...","Day10-11: ...","Day12-14: ..."]}`;
+          const userContent = `学历：${state.prefs.my_education}，经验：${state.prefs.my_experience}\n目标岗位：${goodJobs.map(j=>j.title).join('、')}\n高频技能：${topSkills.join('、')}`;
+          state.prefs.ai_roadmap = await callDeepSeek(sysPrompt, userContent);
+        } else {
+          state.prefs.ai_roadmap = {
+            week1: [
+              `Day 1-2：集中攻克最高频技能「${topSkills[0] || 'Excel数据透视'}」，每天实操 2 小时并整理笔记`,
+              `Day 3-4：练熟「${topSkills[1] || '文案排版与文档规范'}」，模仿 2 份优质行业案例做出练习稿`,
+              `Day 5-7：将本周练习成果打包成 1 份 3 页 PDF 作品样本，作为无直接经验时的硬核敲门砖`
+            ],
+            week2: [
+              `Day 8-9：对照岗位库 JD 关键词重写 1 页精简简历，用“动作+量化结果”替换空洞描述`,
+              `Day 10-11：准备 1 分钟自我介绍、3 个高频业务题拆解思路及反问面试官排雷清单`,
+              `Day 12-14：先投递 3-5 个备选岗实战找手感，复盘面试卡点后再集中冲刺 80+ 绿标优先岗`
+            ]
+          };
+        }
+        saveLocal();
+        renderSavedRoadmap();
+        showToast('2 周定制备战路线图已生成');
+      } catch (e) {
+        showToast('生成失败：' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '✨ AI 生成 2 周定制备战路线图';
+      }
+    }
+
+    /* =====================================================================
+       十、Tab 5: 标尺、密钥配置与初始化
        ===================================================================== */
     function renderConfigForm() {
-      document.getElementById('cfgSupaUrl').value = state.conn.supabaseUrl || '';
-      document.getElementById('cfgSupaKey').value = state.conn.supabaseKey || '';
-      document.getElementById('cfgAiKey').value = state.conn.aiApiKey || '';
-      document.getElementById('cfgTavilyKey').value = state.conn.tavilyApiKey || '';
-      document.getElementById('cfgCustomDomains').value = state.conn.customDomains || '';
-
       document.getElementById('ruleCity').value = state.rules.target_city || '广州';
       document.getElementById('ruleMinSalary').value = state.rules.min_salary || 6000;
+      document.getElementById('ruleEdu').value = state.prefs.my_education || '本科';
+      document.getElementById('ruleExp').value = state.prefs.my_experience || '经验不限 / 应届生';
+      document.getElementById('ruleThresholdAction').value = state.prefs.threshold_action || 'warn';
       document.getElementById('ruleRoles').value = (state.rules.target_roles || []).join(', ');
       document.getElementById('ruleRed').value = (state.rules.red_keywords || []).join(', ');
       document.getElementById('ruleYellow').value = (state.rules.yellow_keywords || []).join(', ');
       document.getElementById('ruleBlacklist').value = (state.rules.blacklist_industries || []).join(', ');
+      document.getElementById('cfgCustomDomains').value = state.conn.customDomains || '';
+
+      document.getElementById('cfgSupaUrl').value = state.conn.supabaseUrl || '';
+      document.getElementById('cfgSupaKey').value = state.conn.supabaseKey || '';
+      document.getElementById('cfgAiKey').value = state.conn.aiApiKey || '';
+      document.getElementById('cfgTavilyKey').value = state.conn.tavilyApiKey || '';
     }
 
     function readConnForm() {
       state.conn = {
-        ...state.conn,
         supabaseUrl: document.getElementById('cfgSupaUrl').value.trim(),
         supabaseKey: document.getElementById('cfgSupaKey').value.trim(),
         aiApiKey: document.getElementById('cfgAiKey').value.trim(),
@@ -2047,53 +2133,16 @@ ${buildScoringPromptRules()}
         customDomains: document.getElementById('cfgCustomDomains').value.trim()
       };
       saveLocal();
-      updateEngineBadges();
+      updateEngineBadge();
     }
 
-    function saveConnOnly() {
-      readConnForm();
-      showToast('配置已保存在本机浏览器');
-    }
+    function saveConnOnly() { readConnForm(); showToast('密钥已保存在本机浏览器'); }
 
     async function testAndSyncSupabase() {
       readConnForm();
       const btn = document.getElementById('btnTestSupa');
-      btn.disabled = true; btn.textContent = '正在连接 Supabase...';
-      try { await syncFromCloud(true); } finally { btn.disabled = false; btn.textContent = '🔄 测试连接并拉取云端数据'; }
-    }
-
-    async function testDeepSeek() {
-      readConnForm();
-      if (!state.conn.aiApiKey) { showToast('请先填写 DeepSeek API Key'); return; }
-      const btn = document.getElementById('btnTestAi');
-      btn.disabled = true; btn.textContent = '测试中...';
-      try {
-        const res = await fetch('https://api.deepseek.com/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.conn.aiApiKey },
-          body: JSON.stringify({ model: 'deepseek-chat', max_tokens: 8, messages: [{ role: 'user', content: 'OK' }] })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast('✅ DeepSeek 连接畅通！');
-      } catch (e) { showToast('❌ DeepSeek 测试失败：' + e.message); }
-      finally { btn.disabled = false; btn.textContent = '⚡ 测试 DeepSeek'; }
-    }
-
-    async function testTavily() {
-      readConnForm();
-      if (!state.conn.tavilyApiKey) { showToast('请先填写 Tavily API Key'); return; }
-      const btn = document.getElementById('btnTestTavily');
-      btn.disabled = true; btn.textContent = '测试中...';
-      try {
-        const res = await fetch('https://api.tavily.com/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.conn.tavilyApiKey },
-          body: JSON.stringify({ query: '广州 招聘', max_results: 1, time_range: 'week' })
-        });
-        if (!res.ok) throw new Error(res.status === 401 ? 'Key 无效 (401)' : 'HTTP ' + res.status);
-        showToast('✅ Tavily 搜索接口连接成功！');
-      } catch (e) { showToast('❌ 搜索接口测试失败：' + e.message); }
-      finally { btn.disabled = false; btn.textContent = '🔍 测试搜索接口'; }
+      btn.disabled = true; btn.textContent = '连接测试中...';
+      try { await syncFromCloud(true); } finally { btn.disabled = false; btn.textContent = '🔄 保存并测试云端连接'; }
     }
 
     async function saveRulesAndSync() {
@@ -2106,36 +2155,37 @@ ${buildScoringPromptRules()}
         yellow_keywords: splitCSV(document.getElementById('ruleYellow').value),
         blacklist_industries: splitCSV(document.getElementById('ruleBlacklist').value)
       };
+      state.prefs.my_education = document.getElementById('ruleEdu').value;
+      state.prefs.my_experience = document.getElementById('ruleExp').value;
+      state.prefs.threshold_action = document.getElementById('ruleThresholdAction').value;
+      state.conn.customDomains = document.getElementById('cfgCustomDomains').value.trim();
+
       saveLocal();
       refreshAllUI();
       if (isSupaReady()) {
-        try {
-          await supaUpsertRules(state.rules);
-          showToast('标尺已保存并同步到云端');
-        } catch (e) { showToast('标尺已存本机，云端同步失败'); }
+        try { await supaUpsertRules(state.rules); showToast('标尺与门槛已保存并同步云端'); }
+        catch (e) { showToast('已存本机，云端同步失败'); }
       } else {
-        showToast('标尺已保存在本机');
+        showToast('标尺与门槛已保存在本机');
       }
     }
 
-    /* =====================================================================
-       十、初始化与 UI 刷新
-       ===================================================================== */
     function loadLocal() {
       try {
-        const c = localStorage.getItem(KEYS.CONN);
-        if (c) state.conn = { ...DEFAULT_CONN, ...JSON.parse(c) };
-        const r = localStorage.getItem(KEYS.RULES);
-        if (r) state.rules = { ...DEFAULT_RULES, ...JSON.parse(r) };
+        const c = localStorage.getItem(KEYS.CONN); if (c) state.conn = { ...DEFAULT_CONN, ...JSON.parse(c) };
+        const r = localStorage.getItem(KEYS.RULES); if (r) state.rules = { ...DEFAULT_RULES, ...JSON.parse(r) };
+        const p = localStorage.getItem(KEYS.LOCAL_PREFS); if (p) state.prefs = { ...DEFAULT_PREFS, ...JSON.parse(p) };
         const j = localStorage.getItem(KEYS.JOBS);
-        if (j) state.jobs = JSON.parse(j);
+        if (j) state.jobs = JSON.parse(j).map(unpackJobFromSupabase);
       } catch (e) {}
+      if (!state.jobs.length) state.jobs = INITIAL_SAMPLE_JOBS.map(x => ({ ...x }));
     }
 
     function saveLocal() {
       try {
         localStorage.setItem(KEYS.CONN, JSON.stringify(state.conn));
         localStorage.setItem(KEYS.RULES, JSON.stringify(state.rules));
+        localStorage.setItem(KEYS.LOCAL_PREFS, JSON.stringify(state.prefs));
         localStorage.setItem(KEYS.JOBS, JSON.stringify(state.jobs));
       } catch (e) {}
     }
@@ -2146,18 +2196,16 @@ ${buildScoringPromptRules()}
       document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'library') renderLibrary();
+      if (tab === 'prep') renderPrepHub();
       if (tab === 'config') renderConfigForm();
       updateCompareBar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function updateEngineBadges() {
+    function updateEngineBadge() {
       const b = document.getElementById('captureEngineBadge');
-      if (state.conn.aiApiKey) {
-        b.className = 'badge badge-green'; b.textContent = 'DeepSeek 已就绪';
-      } else {
-        b.className = 'badge badge-slate'; b.textContent = '本地速算模式';
-      }
+      if (state.conn.aiApiKey) { b.className = 'badge badge-emerald'; b.textContent = 'DeepSeek 已就绪'; }
+      else { b.className = 'badge badge-slate'; b.textContent = '本地速算模式'; }
     }
 
     function renderDiscoverRoles() {
@@ -2165,16 +2213,17 @@ ${buildScoringPromptRules()}
       const city = state.rules.target_city || '广州';
       const input = document.getElementById('oneClickQuery');
       if (!input.value.trim()) input.value = `${city} ${roles[0]}`;
-
       document.getElementById('discoverRoleChips').innerHTML = roles.map(r => `
         <button type="button" class="chip" onclick="document.getElementById('oneClickQuery').value='${esc(city + ' ' + r)}'">${esc(r)}</button>
       `).join('');
     }
 
     function refreshAllUI() {
-      updateEngineBadges();
+      updateEngineBadge();
+      renderCriteriaSummary();
       renderDiscoverRoles();
       renderLibrary();
+      renderPrepHub();
       renderConfigForm();
     }
 
